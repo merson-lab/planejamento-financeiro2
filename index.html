@@ -546,8 +546,8 @@ function mergeStates(base, other) {
 function setSync(t) { var el = document.getElementById("sync"); if (el) el.textContent = t; }
 function hora() { return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
 
-function saveLocal() { 
-  try { localStorage.setItem(getKey(), JSON.stringify(S)); } catch(e){} 
+function saveLocal() {
+  try { localStorage.setItem(getKey(), JSON.stringify(S)); } catch(e){}
 }
 
 function save() {
@@ -579,7 +579,7 @@ function cloudPush() {
 function listenCloud(uid) {
   if (unsubscribeSync) unsubscribeSync();
   setSync("⏳ Carregando seus dados…");
-  
+
   var localData = null, localTs = 0, hasLocalState = false;
   try { localData = localStorage.getItem(getKey()); } catch(e){}
   if (localData) {
@@ -1561,7 +1561,17 @@ function carry(ym) {
 function XS() { return S.ex.filter(function(x){ return act(x, S.ym); }).map(function(x){ return eff(x, S.ym); }); }
 function XT() { return XS(); }
 function ini0() { return ic("carry") ? carry(S.ym).p : (+S.ini[S.ym] || 0); }
-function mim0() { return ic("carry") ? carry(S.ym).m : (S.ym <= S.start ? 0 : mao(S.ym) - ini0()); }
+// "Pra você" no começo do mês.
+// CORREÇÃO: antes, mesmo com "Somar o que sobrou do mês anterior" DESLIGADO, o app começava o mês
+// com tudo o que, pelas marcações, "deveria" ter sobrado dos meses anteriores (diárias recebidas
+// menos contas pagas). Como os gastos do dia a dia quase nunca são todos registrados, esse valor
+// virava dinheiro que a pessoa não tem. Agora, desligado = o mês começa do zero pra você.
+function mim0() { return ic("carry") ? carry(S.ym).m : 0; }
+// Dinheiro em mãos no começo do mês (pote + pra você), usado em "Sobra em mãos" e na previsão do fim do mês.
+function inicioMes() {
+  if (ic("carry")) { var cy = carry(S.ym); return cy.p + cy.m; }
+  return +S.ini[S.ym] || 0;
+}
 
 function calc() {
   var p = S.ym.split("-"), Y = +p[0], M = +p[1], N = new Date(Y, M, 0).getDate(), wd = [], w = 0, wdp = [], wP = 0, d,
@@ -1575,10 +1585,10 @@ function calc() {
       L = S.bills.filter(function(b){ return act(b, S.ym); }).map(function(b){ return eff(b, S.ym); }),
       ex = X.reduce(function(s, x){ return s + x.a; }, 0),
       wk = dias.length || 1, tot = 0, ud = 0, wc = [];
-  
+
   for (d = 1; d <= N; d++) { wc[d] = 0; }
   var tnw = new Date(), tmd = (tnw.getFullYear() == Y && tnw.getMonth() + 1 == M) ? tnw.getDate() : 0;
-  
+
   var exD = [], bD = [];
   for (d = 1; d <= N; d++) { exD[d] = []; bD[d] = []; }
   function diaDoPagamento(chave, previsto) {
@@ -1591,8 +1601,8 @@ function calc() {
   L.forEach(function(b){
     var pl = billPlan(b, S.ym, dias, tmd), q;
     b.on = pl.on; b.live = pl.live; b.per = pl.per; b.sel = pl.sel; b.custom = pl.custom; b.cnt = pl.cnt; b.wl = pl.wl;
-    
-    if (b.t == "dd") { 
+
+    if (b.t == "dd") {
       for (q = 1; q <= N; q++) {
         if (pl.live[q]) { var keyDiaria = b.id + "d" + q; bD[diaDoPagamento(keyDiaria, q)].push({ id: keyDiaria, n: b.n, a: b.a, t: "dd" }); }
       }
@@ -1617,8 +1627,8 @@ function calc() {
       tot += b.monthTotal;
       ud += pl.tw;
     }
-    else { 
-      tot += b.a; 
+    else {
+      tot += b.a;
       if (b.custom) {
         for (q = 1; q <= N; q++) if (b.on[q]) bD[diaDoPagamento(b.id, q)].push(b);
       } else {
@@ -1695,7 +1705,7 @@ function calc() {
       } else if (wc[d] > 0) {
         bal -= wc[d]; udd = wc[d];
       }
-      
+
       if (bal < 0) {
         wsh = -bal; top += -bal; dS += -bal;
         if (detail) dN.push("gastos do dia");
@@ -1775,7 +1785,7 @@ function calc() {
     weeks = Object.keys(wm).map(function(k){ return wm[k]; }).sort(function(a, b){ return a.d - b.d; });
   }
   return { Y: Y, M: M, N: N, w: w, L: L, inc: principalRendaTotal + ex, tot: tot, g: g, g0: g0, t0: t0, gAdj: missN > 0 && g !== g0, missN: missN,
-           min: -cobrir, md: fin0.firstTop, wk: wk, ud: ud, cobrir: cobrir, wc: wc,
+           min: -cobrir, md: fin0.firstTop, wk: wk, ud: ud, cobrir: cobrir, wc: wc, mim0: mim0v, bal0: bal0,
            wdp: wdp, wP: wP, rd: rd, lack: Math.max(0, -fin0.minM), lackD: fin0.minMd, endMim: fin.endMim, endMimAll: fin0.endMim, endPote: fin.endPote,
            days: fin.days, days0: fin0.days, bl: fin0.bl, seps: fin.seps, weeks: weeks,
            wnames: L.filter(function(b){ return b.t == "s"; }).map(function(b){ return b.n; }).join(" + ") };
@@ -1927,10 +1937,38 @@ function reservaCard(c) {
   } catch (e) { return ""; }
 }
 
+// Cartão "Pra você até o dia X": mostra a previsão e de onde ela vem.
+function cardAcumulado(c, cHM, isCurrentMonth, adiante) {
+  var hojeSaldo = new Date(), diaSaldo = (hojeSaldo.getFullYear() === c.Y && hojeSaldo.getMonth()+1 === c.M) ? hojeSaldo.getDate() : (S.ym < currentYM ? c.N : 0),
+      dHoje = diaSaldo > 0 && cHM.days ? cHM.days[diaSaldo-1] : null,
+      acumuladoBase = dHoje ? dHoje.mim : 0,
+      acumuladoMim = acumuladoBase + (isCurrentMonth ? adiante.mim : 0),
+      saldoAnteriorMim = diaSaldo > 1 && cHM.days && cHM.days[diaSaldo-2] ? cHM.days[diaSaldo-2].mim : (Number(cHM.mim0) || 0),
+      variacaoDiaMim = acumuladoBase - saldoAnteriorMim,
+      veio = Number(cHM.mim0) || 0,
+      rl = (S.real || {})[S.ym], usouReal = !!(cHM.rd && diaSaldo >= cHM.rd && rl && rl.mim !== null && rl.mim !== undefined),
+      deste = acumuladoMim - veio, origem;
+  if (usouReal) {
+    origem = 'Parte do valor que você informou em “Acertar com a realidade” no dia ' + cHM.rd + '.';
+  } else if (ic("carry") && Math.abs(veio) > 0.005) {
+    origem = 'Veio do mês anterior: <b>' + R(veio) + '</b> · deste mês: <b>' + R(deste) + '</b>.' +
+      '<br><span style="color:var(--warn)">O valor do mês anterior é calculado pelas marcações (diárias recebidas − contas pagas − gastos registrados). Se você gastou e não registrou, ele fica maior do que o real: desligue “Somar o que sobrou do mês anterior” ou use “Acertar com a realidade”.</span>';
+  } else {
+    origem = 'Conta só ' + MS[c.M-1] + ': começa em R$ 0 no dia 1.';
+  }
+  return '<div class="card" style="border:2px solid var(--v);margin:10px 0 14px;padding:14px">' +
+    '<small style="color:var(--mut);font-weight:700">PRA VOCÊ ' + (diaSaldo ? 'ATÉ O DIA ' + diaSaldo : 'NO MÊS') + ' · PREVISÃO</small>' +
+    '<div style="font-size:30px;font-weight:850;color:' + (acumuladoMim < -0.005 ? 'var(--bad)' : 'var(--v)') + ';margin:5px 0">' + R(acumuladoMim) + '</div>' +
+    '<div class="note" style="margin:0 0 4px">' + origem + '</div>' +
+    secMini("entenda", "Entenda esse número", '<div class="note">É a soma da sua parte de cada diária ou renda que você <b>marcou como recebida</b> neste mês, menos o que precisou sair pra completar o pote e os gastos que você registrou em “Gastei hoje”. Diárias não marcadas não entram.</div><div class="attention-note"><b>⚠ Ponto de atenção:</b> o app não vê o que você gasta no dia a dia. Se você gastou e não registrou, o dinheiro de verdade é menor. Se não bater, use “Acertar com a realidade”.</div>', false) +
+    (diaSaldo ? '<div class="note" style="margin-top:6px">' + (variacaoDiaMim >= 0 ? 'Hoje aumentou ' : 'Hoje diminuiu ') + '<b>' + R(Math.abs(variacaoDiaMim)) + '</b> em relação a ontem.</div>' : '<div class="note">O acumulado aparece quando houver dias calculados neste mês.</div>') +
+    '</div>';
+}
+
 function vMes() {
   var c = calc(),
       h = '<div class="nav"><button data-a="pm">‹</button><b>' + MS[c.M-1] + ' de ' + c.Y + '</b><button data-a="nm">›</button></div>';
-  
+
   h += "<!--HOJE-->";
   h += secao("ajuda", "ℹ️", "Como o Mês funciona", "o que cada parte desta tela faz", '<div class="note card">Aqui você acompanha o resumo e as projeções. As marcações de recebimentos e pagamentos no Calendário alteram os cálculos; Renda define valores e frequência, e Contas define despesas e vencimentos. Os valores previstos podem mudar quando você confirma ou altera eventos.</div>', false);
   h += '<button class="add" data-a="tab" data-i="2" style="margin:0 0 12px;background:var(--c);color:var(--bg);border-color:var(--c)">📅 Abrir calendário para marcar diárias e pagamentos →</button>';
@@ -1976,8 +2014,10 @@ function vMes() {
   }
 
   h += "<!--BAN-->";
-  var rs = RS(c), pg = rs.pg, en = rs.en, nd = rs.nd, tT = rs.tT, iT = rs.iT, mc = mao(S.ym), fl = Math.max(0, tT - pg);
-  var sobraEmMaosLiquida = mc + en - pg;
+  // mc = dinheiro em mãos no começo do mês. Antes vinha sempre de mao() (sobra calculada dos meses
+  // anteriores), mesmo com "Somar o que sobrou" desligado. Agora só entra se você ligar essa opção.
+  var rs = RS(c), pg = rs.pg, en = rs.en, nd = rs.nd, tT = rs.tT, iT = rs.iT, mc = inicioMes(), gm = gastosMes(S.ym), fl = Math.max(0, tT - pg);
+  var sobraEmMaosLiquida = mc + en - pg - gm;
 
   h += '<div class="cards">' +
        '<div class="cd"><small>Receitas previstas</small><b>' + R(iT) + '</b></div>' +
@@ -1987,19 +2027,8 @@ function vMes() {
        '<div class="cd"><small>Entrou até agora</small><b>' + R(en) + '</b></div>' +
        '<div class="cd"><small>Sobra em mãos</small><b style="color:' + (sobraEmMaosLiquida < -0.005 ? "var(--bad)" : "var(--v)") + '">' + R(sobraEmMaosLiquida) + '</b></div>' +
        '</div>' +
-       (function(){
-         var hojeSaldo = new Date(), diaSaldo = (hojeSaldo.getFullYear() === c.Y && hojeSaldo.getMonth()+1 === c.M) ? hojeSaldo.getDate() : (S.ym < currentYM ? c.N : 0),
-             acumuladoBase = diaSaldo > 0 && cHM.days && cHM.days[diaSaldo-1] ? cHM.days[diaSaldo-1].mim : 0,
-              acumuladoMim = acumuladoBase + (isCurrentMonth ? adiante.mim : 0),
-             saldoAnteriorMim = diaSaldo > 1 && cHM.days && cHM.days[diaSaldo-2] ? cHM.days[diaSaldo-2].mim : 0,
-             variacaoDiaMim = acumuladoBase - saldoAnteriorMim;
-         return '<div class="card" style="border:2px solid var(--v);margin:10px 0 14px;padding:14px">' +
-           '<small style="color:var(--mut);font-weight:700">DINHEIRO ACUMULADO PRA VOCÊ ' + (diaSaldo ? 'ATÉ O DIA ' + diaSaldo : '') + '</small>' +
-           '<div style="font-size:30px;font-weight:850;color:var(--v);margin:5px 0">' + R(acumuladoMim) + '</div>' +
-           secMini("entenda", "Entenda esse número", '<div class="note">Esse é o saldo planejado que vai se juntando dia após dia: soma a sua parte das rendas e desconta gastos e valores autorizados para completar o Pote.</div><div class="attention-note"><b>⚠ Ponto de atenção:</b> é uma previsão baseada no que está cadastrado e marcado. Para saber o dinheiro realmente disponível, confira o saldo real e o extrato.</div>', false) +
-           (diaSaldo ? '<div class="note" style="margin-top:6px">' + (variacaoDiaMim >= 0 ? 'Hoje aumentou ' : 'Hoje diminuiu ') + '<b>' + R(Math.abs(variacaoDiaMim)) + '</b> em relação a ontem.</div>' : '<div class="note">O acumulado aparece quando houver dias calculados neste mês.</div>') +
-           '</div>';
-       })() +
+       '<div class="note" style="margin:-4px 0 8px;font-size:12px">Sobra em mãos = ' + (Math.abs(mc) > 0.005 ? (ic("carry") ? 'o que veio do mês anterior (' + R(mc) + ') + ' : 'o valor inicial do pote (' + R(mc) + ') + ') : '') + 'o que entrou (' + R(en) + ') − o que você pagou (' + R(pg) + ')' + (gm > 0.005 ? ' − gastos registrados (' + R(gm) + ')' : '') + '.</div>' +
+       cardAcumulado(c, cHM, isCurrentMonth, adiante) +
        (isCurrentMonth ? reservaCard(c) : "") +
        secao("graficos", "📊", "Gráficos do mês", "evolução, contas e comparativo", ('<div class="analytics-kicker">ANÁLISE INTELIGENTE</div><h2 class="analytics-heading">Visão dos seus números</h2>' +
        '<div class="charts-grid">' +
@@ -2009,9 +2038,9 @@ function vMes() {
        '</div>'), false) +
        '<div class="bar"><i style="width:' + (tT > 0 ? Math.min(100, Math.round(pg / tT * 100)) : 0) + '%"></i></div>' +
        '<div class="note" style="margin-top:0">' + (tT > 0 ? Math.min(100, Math.round(pg / tT * 100)) : 0) + '% das contas do mês já pagas</div>' +
-       '<div class="note">Previsão de sobra no fim do mês: <b>' + R(mc + iT - tT) + '</b>' +
+       '<div class="note">Previsão de sobra no fim do mês: <b>' + R(mc + iT - tT - gm) + '</b>' +
        (ic("tipoRenda") === "diaria" ? ' · ' + nd + ' de ' + c.w + ' diárias marcadas' : '') +
-       (Math.abs(mc) > 0.005 ? '<br>Inclui ' + R(mc) + ' que sobrou dos meses anteriores.' : '') + '</div>' +
+       (Math.abs(mc) > 0.005 ? '<br>Inclui ' + R(mc) + (ic("carry") ? ' que veio do mês anterior.' : ' que você informou como valor inicial do pote.') : '') + '</div>' +
        '<div class="attention-note"><b>⚠</b> A sobra final é uma projeção: muda se você alterar valores, datas ou marcações.</div>';
 
   var ban = "", td1 = isCurrentMonth ? td.getDate() : 1,
@@ -2165,9 +2194,9 @@ function vMes() {
   h += '<button class="add" data-a="carry" style="margin:0 0 10px">' +
        (ic("carry") ? "✓ Somando o que sobrou do mês anterior (toque pra desligar)" : "Somar o que sobrou do mês anterior (desligado)") +
        '</button>';
-  
-  h += ic("carry") ? '<div class="note">Veio do mês anterior: pote ' + R(cy.p) + ' · pra mim ' + R(cy.m) + '</div>'
-              : '<div class="card fld"><label>Começar o mês com este valor no pote (R$)</label>' + inp("c","0","ini",S.ini[S.ym]||0,"number") + '</div>';
+
+  h += ic("carry") ? '<div class="note">Veio do mês anterior: pote ' + R(cy.p) + ' · pra mim ' + R(cy.m) + '<br><small>Calculado pelas marcações: diárias recebidas − contas pagas − gastos registrados. Se você gastou sem registrar, esse valor fica maior do que o real.</small></div>'
+              : '<div class="card fld"><label>Começar o mês com este valor no pote (R$)</label>' + inp("c","0","ini",S.ini[S.ym]||0,"number") + '<div class="note" style="margin:6px 0 0">Com a opção acima desligada, o “pra você” começa o mês em R$ 0. Se você tem dinheiro guardado, informe em “Acertar com a realidade”.</div></div>';
 
   var hojeCard = "";
   if (isCurrentMonth) {
@@ -2184,7 +2213,7 @@ function vMes() {
         '<div class="hoje-grid">' +
           '<div><small>Posso gastar hoje</small><b style="color:' + corHoje + '">' + (podeHoje === null ? "—" : "R$ " + podeHoje) + '</b></div>' +
           '<div><small>Pote das contas</small><b>' + (dHj ? R(dHj.pote + adiante.pote) : "—") + '</b></div>' +
-          '<div><small>Pra você (acumulado)</small><b>' + (dHj ? R(dHj.mim + adiante.mim) : "—") + '</b></div>' +
+          '<div><small>Pra você (previsto)</small><b>' + (dHj ? R(dHj.mim + adiante.mim) : "—") + '</b></div>' +
         '</div>' +
         '<div class="hoje-row">Próxima conta: ' + proxTxt + '</div>' +
         (adiante.n ? '<div class="hoje-row" style="color:var(--mut)">Inclui ' + adiante.n + (adiante.n === 1 ? ' diária' : ' diárias') + ' de dias à frente que você já marcou.</div>' : '') +
@@ -2524,29 +2553,29 @@ function sincronizarMovimentosPagos(antes, depois) {
 function vCalendario() {
   var c = calc(), s = serie(),
       h = '<div class="nav"><button data-a="pm">‹</button><b>' + MS[c.M-1] + ' de ' + c.Y + '</b><button data-a="nm">›</button></div>';
-  
+
   h += '<div class="note card"><b>Como o Calendário se conecta:</b> marque diárias, recebimentos e contas pagas aqui. Essas confirmações alimentam o resumo do Mês e as projeções do Saldo. A data de vencimento é diferente da data em que você realmente paga.</div>';
   var firstDay = new Date(c.Y, c.M - 1, 1).getDay();
   var totalDays = c.N;
   var today = new Date();
   var isCurrentMonth = today.getFullYear() == c.Y && (today.getMonth() + 1) == c.M;
   var todayDate = isCurrentMonth ? today.getDate() : 0;
-  
+
   if (!selDay || selDay > totalDays) selDay = todayDate || 1;
-  
+
   h += '<div class="cal-grid">';
   WN.forEach(function(w){ h += '<div class="cal-head">' + w.toUpperCase() + '</div>'; });
-  
+
   for (var i = 0; i < firstDay; i++) {
     h += '<div class="cal-day empty"></div>';
   }
-  
+
   for (var d = 1; d <= totalDays; d++) {
     var isWk = ic("tipoRenda") === "diaria" && wdOn(d);
     var dayEv = s[d-1].ev;
     var isToday = d === todayDate;
     var isSel = d === selDay;
-    
+
     var cls = "cal-day" + (isToday ? " hj" : "") + (isSel ? " sel" : "");
     h += '<div class="' + cls + '" data-a="selday" data-i="' + d + '">';
     h += '<span class="cal-num">' + d + '</span>';
@@ -2558,15 +2587,15 @@ function vCalendario() {
     h += '</div></div>';
   }
   h += '</div>';
-  
+
   var selInfo = s[selDay - 1];
   var selDateObj = new Date(c.Y, c.M - 1, selDay);
   var selWn = WN[selDateObj.getDay()];
-  
+
   h += '<div class="card" style="border:2px solid var(--c);">';
   h += '<b>' + selWn.toUpperCase() + ', ' + selDay + ' DE ' + MS[c.M-1].toUpperCase() + '</b>';
   h += '<p class="note" style="margin-top:4px;">Resumo deste dia no calendário</p>';
-  
+
   if (ic("tipoRenda") === "diaria" && wdOn(selDay)) {
     var dn2 = S.paid[S.ym + "d" + selDay];
     h += '<button class="row' + (dn2 ? " done" : "") + '" data-a="tog" data-i="d' + selDay + '" style="margin-top:8px;">' +
@@ -2582,7 +2611,7 @@ function vCalendario() {
          '<small>' + (parteMarcada ? '✓ Você confirmou: ' + R(valorMinhaParte) + ' pra você e ' + R(valorPote) + ' no pote.' : 'Marque quando separar o dinheiro do pote e guardar a sua parte.' + '') +
          '</small></span></button>';
   }
-  
+
   if (selInfo.ev.length === 0) {
     h += '<p class="note">Nenhum pagamento ou recebimento agendado para este dia.</p>';
   } else {
@@ -2592,7 +2621,7 @@ function vCalendario() {
       var itemId = e.pid || (itemBill ? itemBill.id : (itemInc ? itemInc.id : ""));
       if (!e.pid && itemBill && itemBill.t === "dd") itemId = itemBill.id + "d" + selDay;
       var done = itemId ? S.paid[S.ym + itemId] : false;
-      
+
       if (itemId) {
         h += '<button class="row' + (done ? " done" : "") + '" data-a="tog" data-i="' + itemId + '" style="margin-top:6px;">' +
              '<span class="chk">' + (done ? "✓" : "") + '</span>' +
@@ -2604,7 +2633,7 @@ function vCalendario() {
       }
     });
   }
-  
+
   h += '<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;">' +
        '<span>Pote no fim do dia: <b style="color:var(--c)">' + R(selInfo.pote) + '</b></span>' +
        '<span>Pra você: <b style="color:var(--v)">' + R(selInfo.mim) + '</b></span>' +
@@ -2640,7 +2669,7 @@ function vAjuda() {
   h += card('4. Saldo — acompanhar a evolução', 'O gráfico mostra a previsão do pote e do dinheiro pra você ao longo do mês. É uma régua de previsão, não o saldo do seu banco. Para saber o dinheiro de verdade, confira o saldo real e o extrato.', '3');
   h += card('5. Contas — para onde o dinheiro vai', 'Cadastre cada despesa com valor e vencimento. Pode ser mensal, semanal ou diária. O app distribui as contas pelo calendário e calcula quanto precisa ficar no pote. Marcar como paga desconta a conta uma única vez.', '4');
   h += card('Rotina simples do dia a dia', '1) Receba a diária e marque o dia. 2) Separe pro pote o valor que o app indica. 3) Pagou uma conta? Marque e confirme a data. 4) Se gastou do que é seu, registre em “Gastei hoje”. 5) De vez em quando, compare com o banco; se estiver diferente, use “Acertar com a realidade”.');
-  h += card('Quando os números não batem', '• Veja se há uma diária extra ou uma falta marcada sem querer (aba Renda).<br>• Veja se alguma conta paga está no dia errado (aba Calendário).<br>• Veja se falta marcar alguma diária recebida.<br>• Se ainda estiver diferente, use “Acertar com a realidade”. O app trata o valor informado como o saldo do <b>fim de hoje</b>: se ainda vai pagar uma conta hoje, informe o que vai sobrar depois dela.');
+  h += card('Quando os números não batem', '• Veja se há uma diária extra ou uma falta marcada sem querer (aba Renda).<br>• Veja se alguma conta paga está no dia errado (aba Calendário).<br>• Veja se falta marcar alguma diária recebida.<br>• O “pra você” mostra muito dinheiro que você não tem? Veja se “Somar o que sobrou do mês anterior” está ligado (aba Mês). Essa sobra é calculada pelas marcações e não sabe dos gastos que você não registrou.<br>• Se ainda estiver diferente, use “Acertar com a realidade”. O app trata o valor informado como o saldo do <b>fim de hoje</b>: se ainda vai pagar uma conta hoje, informe o que vai sobrar depois dela.');
   h += card('💾 Seus dados e os backups', 'Seus dados ficam na sua conta, na nuvem. Entre sempre com o mesmo e-mail ou método de login. A cada alteração o app guarda um backup (no máximo um a cada 10 minutos): ficam todos os das últimas 48 horas e um por dia até 45 dias. Em ⚙ Configurações → Backups automáticos você pode <b>restaurar</b>, <b>baixar</b> ou <b>copiar</b> qualquer um. Ao restaurar, o app guarda antes uma cópia dos dados atuais.');
   h += '<div class="card" style="margin-top:10px;border-color:var(--warn,#d97706)"><b>⚠️ Atenção</b><div class="note">O app é uma ferramenta de organização. Ele não acessa a sua conta bancária, e os resultados dependem do que você cadastra e marca. Confira sempre com o seu dinheiro de verdade.</div></div>';
   return h;
@@ -2667,7 +2696,7 @@ function draw() {
   } else {
     destroyDashboardCharts();
   }
-  
+
   var btnNotif = document.getElementById("btn-notif");
   if (btnNotif) {
     if (!window.Notification) btnNotif.style.display = "none";
