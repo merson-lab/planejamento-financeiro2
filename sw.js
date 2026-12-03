@@ -2,7 +2,7 @@
 // Estratégia: tenta a internet primeiro (assim toda atualização do site aparece na hora)
 // e, se estiver sem internet, usa a última cópia guardada. Os dados do usuário NÃO ficam aqui:
 // ficam no armazenamento do próprio app (localStorage).
-var CACHE = "planejamento-v10";
+var CACHE = "planejamento-v11";
 var CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", function (e) {
