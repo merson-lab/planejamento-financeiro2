@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090c0b">
+<meta name="theme-color" content="#1d4ed8">
 <script>try{if(window.Capacitor||/; wv\)/.test(navigator.userAgent||""))document.documentElement.classList.add("lite");}catch(e){}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -566,6 +566,56 @@ html[data-palette=blocos] .big{background:#c4b5fd;color:#1e1b4b}
 html[data-palette=blocos] .big b{color:#1e1b4b}
 html[data-palette=blocos] .big small{color:#312e81!important}
 html[data-palette=blocos] .chart-title,html[data-palette=blocos] .analytics-heading{font-family:"Space Grotesk",Inter,sans-serif}
+/* ===== TELA DE ENTRADA (combina com o estilo escolhido) ===== */
+:root{--lg-topo-bg:var(--bg);--lg-topo-ink:var(--ink);--lg-topo-mut:var(--mut);--lg-fundo:color-mix(in srgb,var(--c) 18%,var(--bg));--lg-blusa:var(--c);--lg-blusa2:color-mix(in srgb,var(--c) 70%,#000);--lg-estrela:#fbbf24;--lg-logo-bg:var(--c);--lg-logo-f:var(--onc);--lg-campo:var(--bg)}
+html[data-palette=claro]{--lg-topo-bg:#1d4ed8;--lg-topo-ink:#fff;--lg-topo-mut:#dbe6ff;--lg-fundo:#2f5fe0;--lg-blusa:#f59e0b;--lg-blusa2:#d97706;--lg-estrela:#fde68a;--lg-logo-bg:#fff;--lg-logo-f:#1d4ed8;--lg-campo:#f8fafc}
+html[data-palette=noite]{--lg-fundo:#13261b;--lg-blusa:#4ade80;--lg-blusa2:#22c55e}
+html[data-palette=blocos]{--lg-fundo:#d9f99d;--lg-blusa:#c4b5fd;--lg-blusa2:#a78bfa;--lg-estrela:#0c0a09}
+html #auth-screen[style*="block"]{display:block!important;position:fixed!important;inset:0;z-index:60;overflow:auto;padding:0;background:var(--bg)}
+.lg{min-height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+.lg-topo{background:var(--lg-topo-bg);color:var(--lg-topo-ink);padding:calc(22px + env(safe-area-inset-top,0px)) 22px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.lg-marca{align-self:flex-start;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.lg-logo{width:32px;height:32px;border-radius:10px;background:var(--lg-logo-bg);display:grid;place-items:center}
+.lg-logo-f{fill:var(--lg-logo-f)}
+.lg-svg{width:min(280px,74vw);height:auto;display:block}
+.lg-fundo{fill:var(--lg-fundo)}.lg-blusa{fill:var(--lg-blusa)}.lg-blusa2{fill:var(--lg-blusa2)}.lg-manga{stroke:var(--lg-blusa)}.lg-estrela{fill:var(--lg-estrela)}.lg-ac{fill:var(--c)}.lg-onac{fill:var(--onc)}
+.lg-tit{margin:6px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lg-sub{margin:0;max-width:300px;font-size:14px;line-height:1.5;color:var(--lg-topo-mut)}
+.lg-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px 20px;margin:6px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.lg-card h2{margin:0;font-size:21px;font-weight:700}
+.lg-cap{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.lg-rot{font-size:13px;font-weight:600;color:var(--mut);margin-top:4px}
+.lg-field{display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 14px;border-radius:16px;border:1px solid var(--line);background:var(--lg-campo);transition:border-color .2s,box-shadow .2s}
+.lg-field:focus-within{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.lg-field .ic{width:20px;height:20px;color:var(--mut);flex:none}
+.lg-field input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font-size:16px;outline:0}
+.lg-field .eye{width:44px;height:44px;display:grid;place-items:center}
+.lg-forgot{text-align:right}
+.lg-forgot button,.lg-switch button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--c);font-weight:700;font-size:14px}
+.lg-main{height:54px;margin-top:2px;border:0;border-radius:16px;background:var(--c);color:var(--onc);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.lg-main svg{width:18px;height:18px}
+.lg-main:disabled,.lg-google:disabled{opacity:.6}
+.lg-or{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12px;color:var(--mut)}
+.lg-or span{flex:1;height:1px;background:var(--line)}
+.lg-google{height:52px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px}
+.lg-google svg{width:18px;height:18px}
+.lg-switch{margin:0;text-align:center;font-size:14px;color:var(--mut)}
+html[data-palette=claro] .lg-topo{padding-bottom:50px}
+html[data-palette=claro] .lg-card{margin:-28px 0 0;border:0;border-radius:28px 28px 0 0;flex:1;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(15,23,42,.08)}
+html[data-palette=blocos] .lg-tit,html[data-palette=blocos] .lg-card h2{font-family:"Space Grotesk",Inter,sans-serif}
+html[data-palette=blocos] .lg-card{border-color:transparent}
+html[data-palette=blocos] .lg-main{border-radius:18px}
+.lg-moca{animation:lgFlutua 4s ease-in-out infinite}
+.lg-olhos{transform-box:fill-box;transform-origin:center;animation:lgPisca 4.6s infinite}
+.lg-moeda{animation:lgSobe 3.2s ease-in infinite}.lg-m2{animation-delay:1.1s}.lg-m3{animation-delay:2.1s}
+.lg-brilho,.lg-check{transform-box:fill-box;transform-origin:center;animation:lgCintila 2.4s ease-in-out infinite}.lg-b2{animation-delay:1.2s}
+.lg-balao{transform-box:fill-box;transform-origin:10% 100%;animation:lgBalao 3.6s ease-out infinite}
+@keyframes lgFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lgPisca{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes lgSobe{0%{transform:translateY(12px);opacity:0}25%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+@keyframes lgCintila{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+@keyframes lgBalao{0%,12%{transform:scale(0);opacity:0}24%{transform:scale(1.08);opacity:1}30%,82%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lg-moca,.lg-olhos,.lg-moeda,.lg-brilho,.lg-check,.lg-balao{animation:none}}
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
@@ -590,56 +640,87 @@ body{background:var(--bg)}
 
 <!-- TELA DE LOGIN / CRIAR CONTA -->
 <div id="auth-screen" style="display:none;">
-  <div class="au-bg" aria-hidden="true">
-    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
-    <div class="au-grid"></div>
-    <svg class="au-chart" viewBox="0 0 800 400" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="agL" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3ddc97"/><stop offset=".5" stop-color="#a6ff3d"/><stop offset="1" stop-color="#34a8f0"/></linearGradient>
-        <linearGradient id="agF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3ddc97" stop-opacity=".3"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></linearGradient>
-      </defs>
-      <path class="fill" d="M0 330 C80 300 120 345 200 290 S330 235 400 255 S540 150 620 172 S740 62 800 36 L800 400 L0 400Z"/>
-      <path class="line" pathLength="1" d="M0 330 C80 300 120 345 200 290 S330 235 400 255 S540 150 620 172 S740 62 800 36"/>
-    </svg>
-    <div class="au-bars"><i style="--i:0;--h:.5"></i><i style="--i:1;--h:.9"></i><i style="--i:2;--h:.6"></i><i style="--i:3;--h:1"></i><i style="--i:4;--h:.7"></i><i style="--i:5;--h:.85"></i><i style="--i:6;--h:.55"></i><i style="--i:7;--h:.95"></i><i style="--i:8;--h:.65"></i></div>
-    <span class="coin c1">R$</span><span class="coin c2">$</span><span class="coin c3">R$</span><span class="coin c4">%</span>
-  </div>
-  <div class="au-card">
-    <svg class="au-logo" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="5" y="15" width="40" height="15" rx="7.5" fill="#1d6b63"/><rect x="19" y="34" width="40" height="15" rx="7.5" fill="#3fa79b"/></g></svg>
-    <h2 id="auth-title">Bem-vindo de volta</h2>
-    <p class="au-sub" id="auth-sub">Entre para continuar</p>
-
-    <label for="auth-email">E-mail</label>
-    <div class="au-field">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
-      <input type="email" id="auth-email" placeholder="voce@email.com" autocomplete="email" inputmode="email" autocapitalize="none">
+  <div class="lg">
+    <div class="lg-topo">
+      <div class="lg-marca"><span class="lg-logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect class="lg-logo-f" x="5" y="15" width="40" height="15" rx="7.5"/><rect class="lg-logo-f" x="19" y="34" width="40" height="15" rx="7.5" opacity=".6"/></g></svg></span><span>Meu Financeiro</span></div>
+      <svg class="lg-svg" viewBox="0 0 280 270" role="img" aria-label="Ilustração animada de uma moça feliz segurando o celular com o app aberto">
+<circle class="lg-fundo" cx="140" cy="150" r="112"/>
+<g class="lg-moeda lg-m1"><circle cx="58" cy="196" r="12" fill="#fbbf24"/><circle cx="58" cy="196" r="8" fill="none" stroke="#d97706" stroke-width="2"/></g>
+<g class="lg-moeda lg-m2"><circle cx="226" cy="214" r="10" fill="#fbbf24"/><circle cx="226" cy="214" r="6.5" fill="none" stroke="#d97706" stroke-width="1.8"/></g>
+<g class="lg-moeda lg-m3"><circle cx="40" cy="120" r="8" fill="#fbbf24"/></g>
+<g class="lg-brilho lg-b1"><path class="lg-estrela" d="M226 72l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+<g class="lg-brilho lg-b2"><path class="lg-estrela" d="M54 62l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<g class="lg-moca">
+<path d="M90 112C80 154 86 206 98 236h84c12-30 18-82 8-124-12-56-88-56-100 0z" fill="#2a1a14"/>
+<path class="lg-blusa" d="M58 272c4-50 32-82 82-82s78 32 82 82z"/>
+<path class="lg-blusa2" d="M122 190h36l-8 16c-7 5-13 5-20 0z"/>
+<rect x="127" y="156" width="26" height="38" rx="11" fill="#b0744f"/>
+<ellipse cx="104" cy="130" rx="7" ry="10" fill="#b0744f"/><ellipse cx="176" cy="130" rx="7" ry="10" fill="#b0744f"/>
+<circle cx="103" cy="145" r="3.5" fill="#fbbf24"/><circle cx="177" cy="145" r="3.5" fill="#fbbf24"/>
+<ellipse cx="140" cy="128" rx="35" ry="40" fill="#c98e68"/>
+<path d="M104 124c-4-36 14-56 38-56 26 0 42 20 36 54-8-16-22-26-40-28-10 12-22 22-34 30z" fill="#3d261d"/>
+<g fill="#2a1a14"><circle cx="118" cy="72" r="13"/><circle cx="140" cy="64" r="15"/><circle cx="162" cy="72" r="13"/><circle cx="104" cy="88" r="12"/><circle cx="176" cy="88" r="12"/><circle cx="96" cy="108" r="10"/><circle cx="184" cy="108" r="10"/></g>
+<path d="M118 116q8-6 16-1" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M146 115q8-5 16 1" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g class="lg-olhos"><ellipse cx="126" cy="129" rx="4.2" ry="5.4" fill="#1f130e"/><ellipse cx="154" cy="129" rx="4.2" ry="5.4" fill="#1f130e"/><circle cx="127.6" cy="127" r="1.6" fill="#fff"/><circle cx="155.6" cy="127" r="1.6" fill="#fff"/></g>
+<circle cx="117" cy="142" r="6.5" fill="#f472b6" opacity=".35"/><circle cx="163" cy="142" r="6.5" fill="#f472b6" opacity=".35"/>
+<path d="M125 145q15 18 30 0q-15 5-30 0z" fill="#7f1d1d"/><path d="M128 146q12 3.5 24 0v2.6q-12 4-24 0z" fill="#fff"/><path d="M133 154q7 4 14 0q-7-3-14 0z" fill="#f87171"/>
+<path class="lg-manga" d="M72 244c6-16 16-26 28-30" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path class="lg-manga" d="M208 244c-6-16-16-26-28-30" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path d="M97 214c4 9 9 17 15 23" stroke="#c98e68" stroke-width="15" fill="none" stroke-linecap="round"/>
+<path d="M183 214c-4 9-9 17-15 23" stroke="#c98e68" stroke-width="15" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-6 140 214)">
+<rect x="116" y="174" width="48" height="80" rx="10" fill="#1f2937"/>
+<rect x="120" y="180" width="40" height="68" rx="6" fill="#111827"/>
+<rect class="lg-ac" x="123" y="184" width="34" height="15" rx="4"/>
+<text class="lg-onac" x="140" y="194.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.4" font-weight="800">Hoje R$ 12</text>
+<rect class="lg-ac" x="125" y="226" width="6" height="12" rx="2" opacity=".55"/><rect class="lg-ac" x="133" y="219" width="6" height="19" rx="2" opacity=".75"/><rect class="lg-ac" x="141" y="212" width="6" height="26" rx="2"/>
+<g class="lg-check"><circle cx="153" cy="207" r="6" fill="#22c55e"/><path d="M150 207l2 2 4-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="132" y="242" width="16" height="2.5" rx="1.2" fill="#4b5563"/>
+</g>
+<ellipse cx="114" cy="242" rx="9" ry="11" fill="#c98e68"/><ellipse cx="166" cy="240" rx="9" ry="11" fill="#c98e68"/>
+<rect x="114" y="226" width="7" height="12" rx="3.5" fill="#c98e68" transform="rotate(-14 117 232)"/><rect x="159" y="224" width="7" height="12" rx="3.5" fill="#c98e68" transform="rotate(14 162 230)"/>
+</g>
+<g class="lg-balao"><rect x="176" y="150" width="80" height="30" rx="15" fill="#ffffff"/><path d="M186 176l-6 10 14-8z" fill="#ffffff"/><circle cx="192" cy="165" r="8" fill="#22c55e"/><path d="M188.5 165l2.4 2.4 4.6-4.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="224" y="169.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#0f172a">+R$ 80</text></g>
+</svg>
+      <p class="lg-tit">Seu dinheiro, em ordem.</p>
+      <p class="lg-sub">Separe o pote das contas e saiba quanto pode gastar hoje.</p>
     </div>
+    <div class="lg-card">
+      <h2 id="auth-title">Bem-vindo de volta</h2>
+      <p class="lg-cap" id="auth-sub">Entre para continuar</p>
 
-    <label for="auth-pass">Senha</label>
-    <div class="au-field">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>
-      <input type="password" id="auth-pass" placeholder="••••••••" autocomplete="current-password">
-      <button type="button" class="eye" id="auth-eye" aria-label="Mostrar senha">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <label class="lg-rot" for="auth-email">E-mail</label>
+      <div class="lg-field">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <input type="email" id="auth-email" placeholder="voce@email.com" autocomplete="email" inputmode="email" autocapitalize="none">
+      </div>
+
+      <label class="lg-rot" for="auth-pass">Senha</label>
+      <div class="lg-field">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>
+        <input type="password" id="auth-pass" placeholder="••••••••" autocomplete="current-password">
+        <button type="button" class="eye" id="auth-eye" aria-label="Mostrar senha">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div class="lg-forgot" id="auth-forgot-wrap"><button type="button" id="auth-forgot">Esqueceu a senha?</button></div>
+
+      <button type="button" class="lg-main" id="auth-btn"><span id="auth-btn-t">Entrar na conta</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
+
+      <div class="lg-or"><span></span>ou<span></span></div>
+
+      <button type="button" class="lg-google" id="auth-google">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continuar com Google
+      </button>
+
+      <div class="au-msg" id="auth-msg" role="alert"></div>
+
+      <p class="lg-switch"><span id="auth-switch-t">Ainda não tem conta?</span> <button type="button" id="auth-switch">Criar conta</button></p>
     </div>
-
-    <div class="au-forgot" id="auth-forgot-wrap"><button type="button" id="auth-forgot">Esqueceu a senha?</button></div>
-
-    <button type="button" class="au-main" id="auth-btn"><span id="auth-btn-t">Entrar na conta</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
-
-    <div class="au-or">ou continue com</div>
-
-    <button type="button" class="au-google" id="auth-google">
-      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      Continuar com Google
-    </button>
-
-    <div class="au-msg" id="auth-msg"></div>
-
-    <p class="au-switch"><span id="auth-switch-t">Ainda não tem conta?</span> <button type="button" id="auth-switch">Criar conta</button></p>
   </div>
 </div>
 
@@ -672,8 +753,8 @@ body{background:var(--bg)}
     <section class="settings-section">
       <h3>🎨 Estilo e cores</h3><p class="settings-help">Escolha a aparência do aplicativo. Só muda o visual: seus dados e cálculos continuam iguais. A preferência fica salva neste aparelho.</p>
       <div class="theme-options">
-        <button class="theme-choice" type="button" data-palette-choice="noite" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#0b0d0c 50%,#4ade80 50%)"></span>Noite</button>
         <button class="theme-choice" type="button" data-palette-choice="claro" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#f3f5f8 50%,#1d4ed8 50%);border:1px solid #dbe4df"></span>Claro</button>
+        <button class="theme-choice" type="button" data-palette-choice="noite" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#0b0d0c 50%,#4ade80 50%)"></span>Noite</button>
         <button class="theme-choice" type="button" data-palette-choice="blocos" aria-pressed="false"><span class="theme-swatch" style="background:conic-gradient(#d9f99d 0 33%,#c4b5fd 0 66%,#fed7aa 0)"></span>Blocos</button>
         <button class="theme-choice" type="button" data-palette-choice="navy" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#071426,#55b8ff)"></span>Azul-marinho</button>
         <button class="theme-choice" type="button" data-palette-choice="ocean" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#073b50,#42d5d0)"></span>Oceano</button>
@@ -932,7 +1013,7 @@ function fixBottomNavigation(){
   important("margin","0");
   important("transform","none");
   important("box-sizing","border-box");
-  important("display","grid");
+  important("display",nav.hidden?"none":"grid");
   important("grid-template-columns","repeat(6,minmax(0,1fr))");
   important("z-index","2147483000");
   important("overflow","hidden");
@@ -952,20 +1033,20 @@ window.addEventListener("orientationchange",function(){setTimeout(fixBottomNavig
 
 function applyPalette(name){
   var allowed=["noite","claro","blocos","navy","ocean","violet","emerald","light","sage"];
-  if(allowed.indexOf(name)<0) name="noite";
+  if(allowed.indexOf(name)<0) name="claro";
   document.documentElement.setAttribute("data-palette",name);
-  try{ localStorage.setItem(paletteStorageKey(),name); }catch(e){}
+  try{ localStorage.setItem(paletteStorageKey(),name); localStorage.setItem("plano-palette-ultimo",name); }catch(e){}
   document.querySelectorAll("[data-palette-choice]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.paletteChoice===name?"true":"false");});
   var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content={light:"#f1f5f3",sage:"#f2f4ed",claro:"#f3f5f8",noite:"#0b0d0c",blocos:"#121212"}[name]||"#090c0b";
   fixBottomNavigation();
 }
 function loadPalette(){
-  var name="noite";
+  // Estilo principal: Claro. Só fica outro se a pessoa escolheu nas Configurações.
+  var name="claro";
   try {
-    var migrated=localStorage.getItem("plano-visual-refresh-v2");
-    name=localStorage.getItem(paletteStorageKey())||"noite";
-    if(!migrated){ name="noite"; localStorage.setItem(paletteStorageKey(),name); }
-    localStorage.setItem("plano-visual-refresh-v2","1");
+    if(currentUserUid){
+      if(localStorage.getItem("plano-palette-escolhido-"+currentUserUid)==="1") name=localStorage.getItem(paletteStorageKey())||"claro";
+    } else name=localStorage.getItem("plano-palette-ultimo")||"claro";
   } catch(e){}
   applyPalette(name);
 }
@@ -1621,6 +1702,7 @@ auth.onAuthStateChanged(function(user) {
     document.getElementById("auth-screen").style.display = "block";
     document.getElementById("app-screen").style.display = "none";
     document.getElementById("tabs").hidden = true;
+    fixBottomNavigation();
   }
 });
 
@@ -1713,7 +1795,7 @@ document.getElementById("settings-notif").addEventListener("click",function(){
   if(!("Notification" in window))return;
   Notification.requestPermission().then(function(){openSettings();});
 });
-document.querySelectorAll("[data-palette-choice]").forEach(function(b){b.addEventListener("click",function(){applyPalette(this.dataset.paletteChoice);if(currentUserUid)draw();});});
+document.querySelectorAll("[data-palette-choice]").forEach(function(b){b.addEventListener("click",function(){try{localStorage.setItem("plano-palette-escolhido-"+(currentUserUid||"guest"),"1");}catch(e){}applyPalette(this.dataset.paletteChoice);if(currentUserUid)draw();});});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSettings();});
 
 function onList(on) { var r = [], i; for (i = 1; i < on.length; i++) if (on[i]) r.push(i); return r; }
