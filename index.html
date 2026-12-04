@@ -503,6 +503,69 @@ html[data-palette=blocos] .nx-stats .nx-stat:nth-child(2){background:#fed7aa;col
 html[data-palette=blocos] .nx-stats .nx-stat:nth-child(1) small{color:#312e81}
 html[data-palette=blocos] .nx-stats .nx-stat:nth-child(2) small{color:#7c2d12}
 html[data-palette=blocos] .nx-btn{border-radius:18px}
+/* ===== PEÇAS ANTIGAS NO VISUAL NOVO (Mais detalhes, gráficos, listas) ===== */
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:none}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card[style*="border:2px"],html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card[style*="border: 2px"]{border-width:1px!important}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card[style*="border:2px"] > div[style*="font-size:38px"],html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card[style*="border:2px"] > div[style*="font-size:30px"]{letter-spacing:-.03em}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .big{background:var(--card2);border:0;border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.55;box-shadow:none}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .big b{color:var(--c)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .note{font-size:13px;color:var(--mut);line-height:1.55}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .note b{color:var(--ink)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .alert-box,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .warn,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .okb{border:0;border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.55;color:var(--ink)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .alert-box{background:color-mix(in srgb,var(--warn) 13%,var(--card))}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .alert-box > b:first-of-type{color:var(--warn)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .warn{background:color-mix(in srgb,var(--bad) 13%,var(--card))}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .warn > b:first-of-type{color:var(--bad)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .okb{background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .okb > b:first-of-type{color:var(--ok)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .attention-note{border:0;background:transparent;padding:0;margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--mut)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .attention-note b{color:var(--mut)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .add{min-height:48px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .del{min-height:44px;border-radius:14px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .row.hj{border-color:var(--c)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chk{border-color:var(--mut)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .done .chk{background:var(--ok);border-color:var(--ok)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .bar{height:8px;background:var(--line)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .bar i{background:var(--c)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .reserva{padding:18px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .reserva .hoje-grid>div{background:var(--card2);border:0}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .reserva .hoje-grid>div{color:var(--ink)!important}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .reserva .hoje-grid small{color:var(--mut)!important}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .reserva .hoje-grid b{color:var(--ink)!important}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chart-panel{padding:18px;border-radius:22px;border:1px solid var(--line)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chart-title{font-size:15px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chart-title::before{display:none}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chart-subtitle{color:var(--mut)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .analytics-kicker{display:none}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .analytics-heading{font-size:16px;margin:2px 0 10px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .charts-grid{margin:0 0 12px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .sec-btn{border-radius:18px;border-color:var(--line);background:var(--card)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .sec-ic{background:var(--card2)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .sec[data-open="1"]>.sec-btn{border-color:var(--c);box-shadow:none}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .sec-link{color:var(--c)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .sec-all{border-style:solid;border-color:var(--line);color:var(--mut)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card input,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .fld input,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .row input,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) textarea{border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .card input,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .fld input{height:46px;font-weight:600}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .g2 label,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .fld label{color:var(--mut)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .pb button{min-height:44px;border-radius:14px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .pb .yes{background:var(--c);color:var(--onc)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .perm{border-width:1px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .mk button,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .mk .off{border-radius:12px;border:0;background:var(--card2);min-height:44px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .mk .off{background:transparent;opacity:.45}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .mk button.on{background:var(--c);color:var(--onc)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .mk button.hj{box-shadow:0 0 0 2px var(--c)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .section-title b{font-size:16px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .section-title .muted{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:2px}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .bk-item{border-radius:16px}
+html[data-palette=claro] .card,html[data-palette=claro] .row,html[data-palette=claro] .chart-panel,html[data-palette=claro] .sec-btn,html[data-palette=claro] .add:not([style*="background:var(--c)"]){border-color:transparent;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.06)}
+html[data-palette=claro] .nx-card .row,html[data-palette=claro] .nx-old .row{box-shadow:none;border-color:var(--line)}
+html[data-palette=claro] .alert-box,html[data-palette=claro] .warn,html[data-palette=claro] .okb{box-shadow:none}
+html[data-palette=blocos] .card,html[data-palette=blocos] .row,html[data-palette=blocos] .chart-panel,html[data-palette=blocos] .sec-btn{border-color:transparent;border-radius:24px}
+html[data-palette=blocos] .big{background:#c4b5fd;color:#1e1b4b}
+html[data-palette=blocos] .big b{color:#1e1b4b}
+html[data-palette=blocos] .big small{color:#312e81!important}
+html[data-palette=blocos] .chart-title,html[data-palette=blocos] .analytics-heading{font-family:"Space Grotesk",Inter,sans-serif}
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
@@ -974,11 +1037,19 @@ function renderDashboardCharts(c, rs) {
   var cs = getComputedStyle(document.documentElement);
   var V = function(n, f){ return (cs.getPropertyValue(n) || "").trim() || f; };
   var cMain = V("--c", "#3ddc97"), cAcc = V("--v", "#a6ff3d"), cInk = V("--ink", "#f1f5f3"), cMut = V("--mut", "#8b9893"), cCard = V("--card", "#141817"), cLine = V("--line", "#252c2a");
+  // Estilos Noite, Claro e Blocos: gráficos com as cores do tema, linhas suaves e sem brilho.
+  var novo = estiloNovo(), stNovo = estiloAtual();
+  if (novo) cAcc = V("--c2", cAcc);
+  var PAL = {
+    noite: ["#4ade80", "#7dd3fc", "#fbbf24", "#f472b6", "#a78bfa", "#fb923c", "#2dd4bf", "#d1d5db"],
+    claro: ["#1d4ed8", "#f59e0b", "#10b981", "#ec4899", "#8b5cf6", "#06b6d4", "#ef4444", "#64748b"],
+    blocos: ["#d9f99d", "#c4b5fd", "#fed7aa", "#a5f3fc", "#fbcfe8", "#fde68a", "#bbf7d0", "#e7e5e4"]
+  }[stNovo] || ["#3ddc97", "#34a8f0", "#f2b84b", "#ff7ab6", "#b49aff", "#a6ff3d", "#ff8a5b", "#5eead4"];
   var hexA = function(h, a){ var m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return h; var n = parseInt(m[1], 16); return "rgba(" + (n>>16&255) + "," + (n>>8&255) + "," + (n&255) + "," + a + ")"; };
   var vgrad = function(ctx, col, a1, a2){ var ca = ctx.chart.chartArea; if (!ca) return hexA(col, a1); var g = ctx.chart.ctx.createLinearGradient(0, ca.top, 0, ca.bottom); g.addColorStop(0, hexA(col, a1)); g.addColorStop(1, hexA(col, a2)); return g; };
   Chart.defaults.color = cMut;
-  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif';
-  var gridColor = "rgba(139,152,147,.14)";
+  Chart.defaults.font.family = novo ? (getComputedStyle(document.body).fontFamily || "Inter, system-ui, sans-serif") : '-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif';
+  var gridColor = novo ? hexA(cLine, .9) : "rgba(139,152,147,.14)";
   var currency = function(v){ return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
   var tip = function(cb){ return {backgroundColor:cCard, borderColor:cLine, borderWidth:1, cornerRadius:14, padding:12, titleColor:cInk, bodyColor:cInk, boxPadding:6, usePointStyle:true, callbacks:cb}; };
   var glow = {id:"glow", beforeDatasetDraw:function(ch, a){ if (ch.config.type !== "line") return; ch.ctx.save(); ch.ctx.shadowColor = ch.data.datasets[a.index].borderColor; ch.ctx.shadowBlur = 8; }, afterDatasetDraw:function(ch){ if (ch.config.type === "line") ch.ctx.restore(); }};
@@ -986,11 +1057,11 @@ function renderDashboardCharts(c, rs) {
   dashboardCharts.balance = new Chart(document.getElementById("balanceChart"), {
     type:"line",
     data:{labels:days.map(function(x){return x.d; }),datasets:[
-      {label:"Pote das contas",data:days.map(function(x){return x.pote;}),borderColor:cMain,backgroundColor:function(ctx){return vgrad(ctx, cMain, .42, 0);},fill:true,tension:0,stepped:"after",borderWidth:3,pointRadius:0,pointHoverRadius:6,pointHoverBackgroundColor:cCard,pointHoverBorderColor:cMain,pointHoverBorderWidth:3,pointHitRadius:12},
-      {label:"Dinheiro disponível",data:days.map(function(x){return x.mim;}),borderColor:cAcc,backgroundColor:function(ctx){return vgrad(ctx, cAcc, .2, 0);},fill:true,tension:0,stepped:"after",borderWidth:2.6,pointRadius:0,pointHoverRadius:6,pointHoverBackgroundColor:cCard,pointHoverBorderColor:cAcc,pointHoverBorderWidth:3,pointHitRadius:12}
+      {label:"Pote das contas",data:days.map(function(x){return x.pote;}),borderColor:cMain,backgroundColor:function(ctx){return vgrad(ctx, cMain, novo ? .22 : .42, 0);},fill:true,tension:novo ? .35 : 0,stepped:novo ? false : "after",borderWidth:novo ? 2.5 : 3,pointRadius:0,pointHoverRadius:6,pointHoverBackgroundColor:cCard,pointHoverBorderColor:cMain,pointHoverBorderWidth:3,pointHitRadius:12},
+      {label:novo ? "Pra você" : "Dinheiro disponível",data:days.map(function(x){return x.mim;}),borderColor:cAcc,backgroundColor:function(ctx){return vgrad(ctx, cAcc, novo ? .12 : .2, 0);},fill:true,tension:novo ? .35 : 0,stepped:novo ? false : "after",borderWidth:novo ? 2.5 : 2.6,pointRadius:0,pointHoverRadius:6,pointHoverBackgroundColor:cCard,pointHoverBorderColor:cAcc,pointHoverBorderWidth:3,pointHitRadius:12}
     ]},
-    options:{responsive:true,maintainAspectRatio:false,animation:{duration:1100,easing:"easeOutQuart"},interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,padding:18}},tooltip:tip({label:function(ctx){return ctx.dataset.label+": "+currency(ctx.parsed.y);}})},scales:{x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:10}},y:{grid:{color:gridColor,drawTicks:false},border:{display:false},ticks:{padding:8,callback:function(v){return "R$ "+Number(v).toLocaleString("pt-BR");}}}}},
-    plugins:[glow]
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:1100,easing:"easeOutQuart"},interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,padding:18,generateLabels:function(ch){ var l = Chart.defaults.plugins.legend.labels.generateLabels(ch); if (novo) l.forEach(function(x){ var d = ch.data.datasets[x.datasetIndex]; if (d) { x.fillStyle = d.borderColor; x.strokeStyle = d.borderColor; } }); return l; }}},tooltip:tip({label:function(ctx){return ctx.dataset.label+": "+currency(ctx.parsed.y);}})},scales:{x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:10}},y:{grid:{color:gridColor,drawTicks:false},border:{display:false},ticks:{padding:8,callback:function(v){return "R$ "+Number(v).toLocaleString("pt-BR");}}}}},
+    plugins:novo ? [] : [glow]
   });
   var expenseItems = (c.L||[]).map(function(b){
     var value = b.t === "dd" ? (b.tt||0) : (b.t === "s" ? (b.monthTotal||0) : (b.a||0));
@@ -1002,14 +1073,14 @@ function renderDashboardCharts(c, rs) {
   if (!expenseValues.length) { expenseLabels=["Sem contas cadastradas"]; expenseValues=[0]; }
   var center = {id:"center", afterDraw:function(ch){ var t = ch.data.datasets[0].data.reduce(function(s,x){return s+x;},0), m = ch.getDatasetMeta(0).data[0]; if (!m || !t) return; var x = ch.ctx; x.save(); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = cMut; x.font = '500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; x.fillText("Total previsto", m.x, m.y - 13); x.fillStyle = cInk; x.font = '700 17px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; x.fillText(currency(t), m.x, m.y + 9); x.restore(); }};
   dashboardCharts.expenses = new Chart(document.getElementById("expenseChart"), {
-    type:"doughnut",data:{labels:expenseLabels,datasets:[{data:expenseValues,backgroundColor:["#3ddc97","#34a8f0","#f2b84b","#ff7ab6","#b49aff","#a6ff3d","#ff8a5b","#5eead4"],borderColor:cCard,borderWidth:3,borderRadius:10,spacing:2,hoverOffset:12}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:"72%",animation:{animateRotate:true,duration:1200,easing:"easeOutQuart"},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,padding:13,font:{size:10}}},tooltip:tip({label:function(ctx){return ctx.label+": "+currency(ctx.parsed);}})}},
+    type:"doughnut",data:{labels:expenseLabels,datasets:[{data:expenseValues,backgroundColor:PAL,borderColor:cCard,borderWidth:novo ? 0 : 3,borderRadius:novo ? 8 : 10,spacing:novo ? 3 : 2,hoverOffset:novo ? 6 : 12}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:novo ? "76%" : "72%",animation:{animateRotate:true,duration:1200,easing:"easeOutQuart"},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,padding:13,font:{size:10}}},tooltip:tip({label:function(ctx){return ctx.label+": "+currency(ctx.parsed);}})}},
     plugins:[center]
   });
-  var barCols = [cMain, "#b49aff", "#f2b84b"];
+  var barCols = novo ? [cMain, cAcc, V("--warn", "#f2b84b")] : [cMain, "#b49aff", "#f2b84b"];
   var labelsPlugin = {id:"valLabels", afterDatasetsDraw:function(ch){ var x = ch.ctx, ds = ch.data.datasets[0]; x.save(); x.textAlign = "center"; x.fillStyle = cInk; x.font = '600 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; ch.getDatasetMeta(0).data.forEach(function(b, i){ x.fillText(currency(ds.data[i]), b.x, b.y - 8); }); x.restore(); }};
   dashboardCharts.payments = new Chart(document.getElementById("paymentChart"), {
-    type:"bar",data:{labels:["Receitas previstas","Contas previstas","Já pagas"],datasets:[{data:[rs.iT||0,rs.tT||0,rs.pg||0],backgroundColor:function(ctx){return vgrad(ctx, barCols[ctx.dataIndex] || cMain, .95, .25);},borderColor:function(ctx){return barCols[ctx.dataIndex] || cMain;},borderWidth:{top:2,left:0,right:0,bottom:0},borderRadius:16,borderSkipped:false,maxBarThickness:56}]},
+    type:"bar",data:{labels:["Receitas previstas","Contas previstas","Já pagas"],datasets:[{data:[rs.iT||0,rs.tT||0,rs.pg||0],backgroundColor:function(ctx){return novo ? (barCols[ctx.dataIndex] || cMain) : vgrad(ctx, barCols[ctx.dataIndex] || cMain, .95, .25);},borderColor:function(ctx){return barCols[ctx.dataIndex] || cMain;},borderWidth:novo ? 0 : {top:2,left:0,right:0,bottom:0},borderRadius:novo ? 12 : 16,borderSkipped:false,maxBarThickness:56}]},
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000,easing:"easeOutBack"},layout:{padding:{top:24}},plugins:{legend:{display:false},tooltip:tip({label:function(ctx){return currency(ctx.parsed.y);}})},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:10}}},y:{beginAtZero:true,grid:{color:gridColor,drawTicks:false},border:{display:false},ticks:{padding:8,callback:function(v){return "R$ "+Number(v).toLocaleString("pt-BR");}}}}},
     plugins:[labelsPlugin]
   });
