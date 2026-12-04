@@ -382,8 +382,127 @@ html[data-palette=claro] .welcome-copy h1{font-size:22px}
 html[data-palette=claro] .settings-button{background:rgba(255,255,255,.16);border:0;color:#fff}
 html[data-palette=claro] #sync{margin:0 -16px;padding:0 16px 6px;background:var(--c);color:#dbe6ff}
 html[data-palette=claro] body:not([data-tab="1"]) #sync{margin-bottom:14px}
-html[data-palette=blocos] body[data-tab="1"] .app-topbar{display:none}
+html[data-palette=blocos] .app-topbar{display:none}
 html[data-palette=blocos] .tabs button{min-height:52px}
+/* ===== ABAS NO NOVO VISUAL (Renda, Calendário, Saldo, Contas, Ajuda) ===== */
+:root{--line2:#3a433f;--c2:#7dd3fc}
+html[data-palette=noite]{--line2:#3a433f;--c2:#7dd3fc}
+html[data-palette=claro]{--line2:#cbd5e1;--c2:#f59e0b}
+html[data-palette=blocos]{--line2:#44403c;--c2:#c4b5fd}
+.nx{display:flex;flex-direction:column;gap:16px;margin-bottom:18px}
+.nx .sec,.nx .card{margin:0}
+.nx-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.nx-h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nx-h2 h2{margin:0;font-size:16px;font-weight:700}
+.nx-h2 small,.nx-mut{font-size:12px;color:var(--mut);line-height:1.5}
+.nx-rot{font-size:12px;color:var(--mut);font-weight:600}
+.nx-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--card2);border-radius:14px;padding:4px}
+.nx-seg button{height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:700;font-size:13px}
+.nx-seg button.on{background:var(--c);color:var(--onc)}
+.nx-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut);font-weight:600;min-width:0}
+.nx-field input,.nx-field select{height:46px;box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;padding:0 14px;margin:0}
+.nx-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.nx-chips button{height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;font-size:12px;padding:0}
+.nx-chips button.on{background:var(--c);border-color:transparent;color:var(--onc)}
+.nx-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut)}
+.nx-leg span{display:flex;align-items:center;gap:6px}
+.nx-leg i{width:10px;height:10px;border-radius:5px;display:block}
+.dot-ok{background:var(--ok)}.dot-prev{background:var(--line2)}.dot-conta{background:var(--warn)}.dot-bad{background:var(--bad)}
+.nx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.nx-wd{text-align:center;font-size:11px;color:var(--mut);font-weight:600;padding-bottom:4px}
+.nx-day{height:42px;border-radius:12px;border:1px solid transparent;background:var(--card2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;min-width:0}
+.nx-day b{font-size:14px}.nx-day i{font-style:normal;font-size:10px;line-height:1;color:var(--mut)}
+.nx-day.fiz{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.nx-day.fiz i{color:var(--ok)}
+.nx-day.falta{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.nx-day.falta i{color:var(--bad)}
+.nx-day.off{background:transparent;color:var(--mut)}
+.nx-day.hj{border-color:var(--c)}
+.nx-stat{background:var(--card2);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.nx-stat small{font-size:12px;color:var(--mut);font-weight:600}.nx-stat b{font-size:18px;font-weight:700}
+.nx-btn{height:50px;border:0;border-radius:16px;background:var(--c);color:var(--onc);font-weight:700;font-size:15px;width:100%}
+.nx-btn2{min-height:46px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font-weight:700;font-size:14px;width:100%}
+.nx-btn3{height:44px;border:0;border-radius:14px;background:var(--card2);color:var(--mut);font-weight:600;font-size:13px;width:100%}
+.nx-btn-del{height:44px;border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);border-radius:14px;background:transparent;color:var(--bad);font-weight:700;font-size:14px;width:100%}
+.nx-sub{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--card2)}
+.nx-pill{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px}
+.nx-pill span{font-size:15px;font-weight:600}
+.nx-pill button{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:20px}
+.nx-chead{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.nx-chead h2{margin:0;font-size:16px;font-weight:700}
+.nx-chead div{display:flex;gap:6px}
+.nx-chead button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.nx-bhead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 2px}
+.nx-bhead h1{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.nx-bhead-bt{display:flex;gap:6px}
+.nx-bhead-bt button{width:44px;height:44px;border-radius:22px;border:0;background:#1f1f1f;color:#e7e5e4;font-size:18px;display:grid;place-items:center}
+.nx-calbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.nx-calbox .nx-wd{padding:4px 0 8px}
+.nx-cday{height:50px;border:0;border-radius:14px;background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;min-width:0}
+.nx-cday b{font-size:15px;font-weight:600}
+.nx-cday.fds{color:var(--mut)}
+.nx-cday.hj b{color:var(--c);font-weight:800}
+.nx-cday.sel{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.nx-cday.sel b{font-weight:800}
+.nx-dots{display:flex;gap:3px;height:6px}
+.nx-dots i{width:6px;height:6px;border-radius:3px;display:block}
+.nx-row{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;text-align:left;width:100%}
+.nx-row:first-child{border-top:0}
+.nx-chk{width:26px;height:26px;flex:none;border-radius:13px;border:2px solid var(--mut);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--onc)}
+.nx-row.done .nx-chk{background:var(--ok);border-color:var(--ok)}
+.nx-row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nx-row .t b{font-size:14px;font-weight:600}.nx-row .t small{font-size:12px;color:var(--mut)}
+.nx-row strong{font-size:14px;font-weight:700;white-space:nowrap}.nx-row strong.in{color:var(--ok)}
+.nx-dayt{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.04em}
+.nx-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.nx-foot b{color:var(--ink)}.nx-foot b.p{color:var(--c)}
+.nx-old .section-title{margin:0 0 10px!important;display:flex;flex-direction:column;gap:2px;font-size:16px}
+.nx-old .section-title .muted{font-size:12px;color:var(--mut);font-weight:500}
+.nx-big{display:flex;align-items:baseline;gap:6px}
+.nx-big span{font-size:18px;color:var(--mut);font-weight:600}
+.nx-big b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--c)}
+.nx-mov{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.nx-mov:first-child{border-top:0}
+.nx-mov i{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.nx-mov.neg i{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.nx-mov span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nx-mov span b{font-size:14px;font-weight:600}.nx-mov span small{font-size:12px;color:var(--mut)}
+.nx-mov strong{font-size:14px;font-weight:700;color:var(--ok);white-space:nowrap}.nx-mov.neg strong{color:var(--bad)}
+.nx-resumo{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px;gap:10px}
+.nx-resumo span{font-size:14px;color:var(--mut)}.nx-resumo b{font-size:20px;font-weight:800}
+.nx-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:inherit;text-align:left;width:100%}
+.nx-item span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nx-item span b{font-size:15px;font-weight:700}.nx-item span small{font-size:12px;color:var(--mut)}
+.nx-item strong{font-size:15px;font-weight:700;white-space:nowrap}.nx-item i{font-style:normal;font-size:18px;color:var(--mut)}
+.nx-edit{border-color:var(--c)!important}
+.nx-edit-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:transparent;color:inherit;padding:0;min-height:32px;font-size:15px;font-weight:700;text-align:left}
+.nx-edit-top i{font-style:normal;font-size:13px;color:var(--mut)}
+.nx-bdays label{color:var(--mut)}
+.nx-vazio{text-align:center;color:var(--mut);font-size:14px}
+.nx-hero-t{display:flex;flex-direction:column;gap:6px;padding:4px 0}
+.nx-hero-t h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.nx-hero-t p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.nx-regra{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.nx-regra:first-child{border-top:0}
+.nx-regra i{width:28px;height:28px;flex:none;border-radius:14px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.nx-regra span{display:flex;flex-direction:column;gap:2px}.nx-regra b{font-size:14px}.nx-regra small{font-size:13px;color:var(--mut);line-height:1.45}
+/* Claro: cartões brancos com sombra suave */
+html[data-palette=claro] .nx-card,html[data-palette=claro] .nx-item,html[data-palette=claro] .nx-calbox,html[data-palette=claro] .nx-pill{border-color:transparent;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.06)}
+html[data-palette=claro] .nx-cday.sel{background:#eef3ff}
+html[data-palette=claro] .nx-regra i{background:#eef3ff}
+/* Blocos: cantos maiores, títulos Space Grotesk e blocos coloridos */
+html[data-palette=blocos] .nx-card,html[data-palette=blocos] .nx-item,html[data-palette=blocos] .nx-calbox{border-color:transparent;border-radius:24px}
+html[data-palette=blocos] .nx-hero-t h2,html[data-palette=blocos] .nx-big b,html[data-palette=blocos] .nx-resumo b,html[data-palette=blocos] .nx-stat b{font-family:"Space Grotesk",Inter,sans-serif}
+html[data-palette=blocos] .nx-destaque{background:#c4b5fd;color:#1e1b4b}
+html[data-palette=blocos] .nx-destaque .nx-rot,html[data-palette=blocos] .nx-destaque .nx-mut,html[data-palette=blocos] .nx-destaque .nx-big span{color:#312e81}
+html[data-palette=blocos] .nx-destaque .nx-big b{color:#1e1b4b}
+html[data-palette=blocos] .nx-destaque .nx-btn{background:#1e1b4b;color:#fff}
+html[data-palette=blocos] .nx-destaque .nx-btn2{border-color:rgba(30,27,75,.35);color:#1e1b4b}
+html[data-palette=blocos] .nx-destaque .nx-btn3{background:rgba(30,27,75,.1);color:#1e1b4b}
+html[data-palette=blocos] .nx-stats .nx-stat:nth-child(1){background:#c4b5fd;color:#1e1b4b}
+html[data-palette=blocos] .nx-stats .nx-stat:nth-child(2){background:#fed7aa;color:#431407}
+html[data-palette=blocos] .nx-stats .nx-stat:nth-child(1) small{color:#312e81}
+html[data-palette=blocos] .nx-stats .nx-stat:nth-child(2) small{color:#7c2d12}
+html[data-palette=blocos] .nx-btn{border-radius:18px}
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
@@ -2255,6 +2374,242 @@ function mesNovo(o) {
   return h;
 }
 
+// ==========================================
+// NOVO VISUAL DAS ABAS RENDA, CALENDÁRIO, SALDO, CONTAS E AJUDA (estilos Noite, Claro e Blocos)
+// Mesmas ações de sempre (data-a / data-s): só a montagem da tela é nova.
+// ==========================================
+var CONTA_ABERTA = null;
+function nxMesCap() { var t = mNome(S.ym); return t.charAt(0).toUpperCase() + t.slice(1); }
+function nxCab(titulo) {
+  var st = estiloAtual(), p = S.ym.split("-");
+  if (st === "blocos") {
+    var t = titulo || MS[+p[1] - 1];
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    if (!titulo && +p[0] !== new Date().getFullYear()) t += " " + p[0];
+    return '<div class="nx-bhead"><h1>' + t + '</h1><div class="nx-bhead-bt">' +
+      (titulo ? '' : '<button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button>') +
+      '<button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
+  }
+  if (titulo) return '';
+  if (st === "claro") return '<div class="nx-chead"><h2>' + nxMesCap() + '</h2><div><button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button></div></div>';
+  return '<div class="nx-pill"><button data-a="pm" aria-label="Mês anterior">‹</button><span>' + nxMesCap() + '</span><button data-a="nm" aria-label="Próximo mês">›</button></div>';
+}
+function nxH2(t, s) { return '<div class="nx-h2"><h2>' + t + '</h2>' + (s ? '<small>' + s + '</small>' : '') + '</div>'; }
+
+// ---------- RENDA ----------
+function vRendaN() {
+  var tr = ic("tipoRenda"), h = nxCab(),
+      corpo = '<span class="nx-rot">Como você recebe</span><div class="nx-seg">' +
+        [["diaria", "Diária"], ["quinzena", "Quinzena"], ["mes", "Mês"]].map(function(o){
+          return '<button data-a="tipo" data-v="' + o[0] + '" class="' + (tr === o[0] ? "on" : "") + '" aria-pressed="' + (tr === o[0]) + '">' + o[1] + '</button>';
+        }).join("") + '</div>';
+  if (tr === "diaria") {
+    corpo += '<label class="nx-field">Valor da diária (R$)' + inp("c", "0", "dia", ic("dia"), "number") + '</label>' +
+      '<span class="nx-rot">Dias em que você trabalha</span><div class="nx-chips">' +
+      [1, 2, 3, 4, 5, 6, 0].map(function(i){ return '<button data-a="wd" data-i="' + i + '" class="' + (ic("dias").indexOf(i) >= 0 ? "on" : "") + '" aria-pressed="' + (ic("dias").indexOf(i) >= 0) + '">' + WN[i] + '</button>'; }).join("") + '</div>';
+  } else if (tr === "quinzena") {
+    corpo += '<label class="nx-field">Valor por quinzena (R$)' + inp("c", "0", "valQuinzena", ic("valQuinzena"), "number") + '</label>' +
+      '<div class="nx-g2"><label class="nx-field">Dia do 1º pagamento' + inp("c", "0", "diaQ1", ic("diaQ1"), "number") + '</label>' +
+      '<label class="nx-field">Dia do 2º pagamento' + inp("c", "0", "diaQ2", ic("diaQ2"), "number") + '</label></div>';
+  } else {
+    corpo += '<div class="nx-g2"><label class="nx-field">Salário do mês (R$)' + inp("c", "0", "valMes", ic("valMes"), "number") + '</label>' +
+      '<label class="nx-field">Dia do pagamento' + inp("c", "0", "diaMes", ic("diaMes"), "number") + '</label></div>';
+  }
+  corpo += '<small class="nx-mut">O que mudar aqui vale de ' + mNome(S.ym) + ' em diante. Os meses anteriores não mudam.</small>';
+  h += '<div class="nx-card">' + corpo + '</div>';
+  if (tr === "diaria") h += vDiariasN();
+  var XB = S.ex.filter(function(x){ return act(x, S.ym); }).map(function(x){ return eff(x, S.ym); });
+  h += '<div class="nx-card">' + nxH2("Outras rendas", XB.length ? XB.length + (XB.length === 1 ? " neste mês" : " neste mês") : "nenhuma neste mês");
+  XB.forEach(function(x){
+    h += '<div class="nx-sub"><label class="nx-field">Nome' + inp("x", x.id, "n", x.n, "text") + '</label>' +
+      '<div class="nx-g2"><label class="nx-field">Valor (R$)' + inp("x", x.id, "a", x.a, "number") + '</label><label class="nx-field">Dia que cai' + inp("x", x.id, "d", x.d, "number") + '</label></div>' +
+      '<label class="nx-field">Termina (opcional)' + inp("x", x.id, "f", x.f || "", "month") + '</label>' +
+      '<small class="nx-mut">Renda desde ' + mNome(x.i) + '.</small>' +
+      '<button class="nx-btn-del" data-a="delx" data-i="' + x.id + '">Remover a partir de ' + mNome(S.ym) + '</button></div>';
+  });
+  h += '<small class="nx-mut">Bolsa Família, bicos, extras: cadastre aqui para entrarem na previsão.</small><button class="nx-btn" data-a="addx">+ Nova renda</button></div>';
+  h += secao("backup", "💾", "Backup em texto", "gerar ou restaurar uma cópia dos seus dados", vBackup(), false);
+  return '<div class="nx">' + h + '</div>';
+}
+function vDiariasN() {
+  var p = S.ym.split("-"), Y = +p[0], M = +p[1], N = new Date(Y, M, 0).getDate(), fd = new Date(Y, M - 1, 1).getDay(),
+      td = new Date(), tdd = (td.getFullYear() == Y && td.getMonth() + 1 == M) ? td.getDate() : 0,
+      feitas = 0, faltas = 0, faltam = 0, extras = 0, v = +ic("dia") || 0, g = "", d;
+  WN.forEach(function(w){ g += '<span class="nx-wd">' + w + '</span>'; });
+  for (d = 0; d < fd; d++) g += '<span></span>';
+  for (d = 1; d <= N; d++) {
+    var st = wkState(d), pat = ic("dias").indexOf(new Date(Y, M - 1, d).getDay()) >= 0, cls = "off", mk = "", nome = "";
+    if (st === "y") { feitas++; if (!pat) extras++; cls = "fiz"; mk = pat ? "✓" : "extra"; nome = pat ? " trabalhado" : " diária extra"; }
+    else if (st === "n") { faltas++; cls = "falta"; mk = "✗"; nome = " faltei"; }
+    else if (st === "p") { faltam++; cls = "prev"; mk = "·"; nome = " previsto"; }
+    g += '<button class="nx-day ' + cls + (d === tdd ? " hj" : "") + '" data-a="wkd" data-i="' + d + '" aria-label="Dia ' + d + nome + '"><b>' + d + '</b><i>' + mk + '</i></button>';
+  }
+  return '<div class="nx-card">' + nxH2("Dias que fiz diária", "toque pra marcar") +
+    '<div class="nx-leg"><span><i class="dot-ok"></i>Fiz</span><span><i class="dot-bad"></i>Faltei</span><span><i class="dot-prev"></i>Previsto</span></div>' +
+    '<div class="nx-cal">' + g + '</div>' +
+    '<div class="nx-g2 nx-stats"><div class="nx-stat"><small>Diárias feitas</small><b>' + feitas + ' · ' + RM(feitas * v) + '</b></div><div class="nx-stat"><small>Ainda previstas</small><b>' + faltam + ' · ' + RM(faltam * v) + '</b></div></div>' +
+    '<small class="nx-mut">1 toque = fiz · 2 = faltei · 3 = volta ao normal. Em dia de folga, toque pra marcar uma diária extra.' +
+      (faltas ? ' Faltas: <b>' + faltas + '</b> (' + RM(faltas * v) + ' a menos).' : '') + (extras ? ' Extras: <b>' + extras + '</b>.' : '') + '</small>' +
+    (tdd ? '<button class="nx-btn2" data-a="wkall">✓ Marcar como feitos os dias previstos até hoje</button>' : '') + '</div>';
+}
+
+// ---------- CALENDÁRIO ----------
+function vCalendarioN() {
+  var c = calc(), s = c.days, today = new Date(),
+      isCur = today.getFullYear() == c.Y && (today.getMonth() + 1) == c.M, todayDate = isCur ? today.getDate() : 0,
+      firstDay = new Date(c.Y, c.M - 1, 1).getDay(), diaria = ic("tipoRenda") === "diaria", g = "", d;
+  if (!selDay || selDay > c.N) selDay = todayDate || 1;
+  WN.forEach(function(w){ g += '<span class="nx-wd">' + w + '</span>'; });
+  for (d = 0; d < firstDay; d++) g += '<span></span>';
+  for (d = 1; d <= c.N; d++) {
+    var isWk = diaria && wdOn(d), ev = s[d - 1].ev, dots = "",
+        temConta = ev.some(function(e){ return !e.in && !e.top && !e.den; }),
+        temRenda = ev.some(function(e){ return e.in && !e.top; }),
+        fds = [0, 6].indexOf(new Date(c.Y, c.M - 1, d).getDay()) >= 0;
+    if (isWk) dots += '<i class="' + (S.paid[S.ym + "d" + d] ? "dot-ok" : "dot-prev") + '"></i>';
+    if (temRenda) dots += '<i class="dot-ok"></i>';
+    if (temConta) dots += '<i class="dot-conta"></i>';
+    g += '<button class="nx-cday' + (fds ? " fds" : "") + (d === selDay ? " sel" : "") + (d === todayDate ? " hj" : "") + '" data-a="selday" data-i="' + d + '" aria-label="Dia ' + d + (d === todayDate ? ", hoje" : "") + '" aria-pressed="' + (d === selDay) + '"><b>' + d + '</b><span class="nx-dots">' + dots + '</span></button>';
+  }
+  var h = nxCab() + '<div class="nx-calbox">' + g + '</div>' +
+    '<div class="nx-leg" style="padding:0 4px">' + (diaria ? '<span><i class="dot-ok"></i>Recebida</span><span><i class="dot-prev"></i>Prevista</span>' : '<span><i class="dot-ok"></i>Renda</span>') + '<span><i class="dot-conta"></i>Conta</span></div>';
+  var sel = s[selDay - 1], dObj = new Date(c.Y, c.M - 1, selDay),
+      nomes = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"],
+      linhas = "";
+  if (diaria && wdOn(selDay)) {
+    var dn2 = S.paid[S.ym + "d" + selDay], vDia = Number(ic("dia")) || 0, vPote = Math.min(vDia, Math.max(0, gDoDia(c, selDay))), vMim = Math.max(0, vDia - gDoDia(c, selDay));
+    linhas += '<button class="nx-row' + (dn2 ? " done" : "") + '" data-a="tog" data-i="d' + selDay + '"><span class="nx-chk">' + (dn2 ? "✓" : "") + '</span>' +
+      '<span class="t"><b>' + (diaExtra(selDay) ? "Diária extra" : "Diária de trabalho") + '</b><small>' + RM(vPote) + ' pro pote · ' + RM(vMim) + ' pra você</small></span><strong class="in">+' + RM(vDia) + '</strong></button>';
+    var parte = !!((S.separado || {})[S.ym + "d" + selDay]);
+    linhas += '<button class="nx-row' + (parte ? " done" : "") + '" data-a="separar" data-i="' + selDay + '"><span class="nx-chk">' + (parte ? "✓" : "") + '</span>' +
+      '<span class="t"><b>Minha parte do dia</b><small>' + (parte ? "Você separou " + RM(vPote) + " no pote e guardou " + RM(vMim) + "." : "Marque quando separar o dinheiro do pote.") + '</small></span><strong>' + RM(vMim) + '</strong></button>';
+  }
+  sel.ev.forEach(function(e){
+    var itemBill = c.L.filter(function(b){ return b.n == e.n; })[0],
+        itemInc = XS().filter(function(x){ return x.n == e.n; })[0],
+        itemId = e.pid || (itemBill ? itemBill.id : (itemInc ? itemInc.id : ""));
+    if (!e.pid && itemBill && itemBill.t === "dd") itemId = itemBill.id + "d" + selDay;
+    var done = itemId ? S.paid[S.ym + itemId] : false;
+    if (itemId) linhas += '<button class="nx-row' + (done ? " done" : "") + '" data-a="tog" data-i="' + itemId + '"><span class="nx-chk">' + (done ? "✓" : "") + '</span>' +
+      '<span class="t"><b>' + escHTML(e.n) + '</b><small>' + (e.in ? "Renda caindo na conta" : "Conta a pagar") + '</small></span><strong' + (e.in ? ' class="in"' : '') + '>' + (e.in ? "+" : "") + RM(e.a) + '</strong></button>';
+    else linhas += '<div class="nx-row"><span class="t"><b>' + escHTML(e.n) + '</b></span><strong' + (e.in ? ' class="in"' : '') + '>' + RM(e.a) + '</strong></div>';
+  });
+  if (!linhas) linhas = '<small class="nx-mut">Nenhum pagamento ou recebimento neste dia.</small>';
+  h += '<div class="nx-card" style="gap:8px"><span class="nx-dayt">' + nomes[dObj.getDay()] + ', ' + selDay + ' DE ' + MS[c.M - 1].toUpperCase() + (selDay === todayDate ? ' · HOJE' : '') + '</span>' +
+    '<div>' + linhas + '</div>' +
+    '<div class="nx-foot"><span>Pote no fim do dia <b class="p">' + RM(sel.pote) + '</b></span><span>Pra você <b>' + RM(sel.mim) + '</b></span></div></div>';
+  h += '<div class="nx-card nx-old">' + marcarConteudo() + '</div>';
+  return '<div class="nx">' + h + '</div>';
+}
+
+// ---------- SALDO ----------
+function vSaldoN() {
+  var c = calc(), s = c.days, vs = [0], W = 310, H = 140, h = nxCab();
+  s.forEach(function(x){ vs.push(x.pote, x.mim); });
+  var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), rg = (mx - mn) || 1;
+  function X(d) { return 4 + (d - 1) * (W - 8) / Math.max(1, c.N - 1); }
+  function Y(v) { return H - 8 - (v - mn) * (H - 16) / rg; }
+  function pl(k) { return s.map(function(x){ return X(x.d).toFixed(1) + "," + Y(x[k]).toFixed(1); }).join(" "); }
+  var td = new Date(), tdd = (td.getFullYear() == c.Y && td.getMonth() + 1 == c.M) ? td.getDate() : 0, marca = "";
+  if (tdd) marca = '<circle cx="' + X(tdd).toFixed(1) + '" cy="' + Y(s[tdd - 1].pote).toFixed(1) + '" r="4.5" fill="var(--card)" stroke="var(--c)" stroke-width="2.5"/>';
+  h += '<div class="nx-card">' + nxH2("Previsão do mês", MS[c.M - 1].slice(0, 3) + " " + c.Y) +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="150" role="img" aria-label="Gráfico da previsão do pote e do dinheiro pra você ao longo do mês">' +
+    '<line x1="0" x2="' + W + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="var(--line)" stroke-dasharray="3 4"/>' +
+    '<polyline fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" points="' + pl("pote") + '"/>' +
+    '<polyline fill="none" stroke="var(--c2)" stroke-width="2.5" stroke-linejoin="round" points="' + pl("mim") + '"/>' + marca + '</svg>' +
+    '<div class="nx-leg"><span><i style="background:var(--c)"></i>Pote das contas</span><span><i style="background:var(--c2)"></i>Pra você</span></div>' +
+    '<small class="nx-mut">É uma previsão do planejamento, não o saldo do banco.</small></div>';
+  var movs = (S.movimentos || []).slice().sort(function(a, b){ return (a.data || "").localeCompare(b.data || "") || (a.id || 0) - (b.id || 0); }),
+      saldoReal = movs.reduce(function(t, m){ return t + (Number(m.valor) || 0); }, 0);
+  h += '<div class="nx-card nx-destaque"><span class="nx-rot">Saldo real do pote</span>' +
+    '<div class="nx-big"><span>' + (saldoReal < -0.004 ? "−R$" : "R$") + '</span><b>' + RM(Math.abs(saldoReal)).replace("R$ ", "") + '</b></div>' +
+    '<small class="nx-mut">O que você registrou de verdade. Não mistura com a previsão.</small>' +
+    '<div class="nx-g2"><button class="nx-btn" data-a="movin">+ Entrada</button><button class="nx-btn2" data-a="movout">− Saída</button></div>' +
+    '<button class="nx-btn3" data-a="movset">Ajustar saldo real</button></div>';
+  var mesKey = S.ym || currentYM, lista = movs.filter(function(m){ return (m.data || "").slice(0, 7) === mesKey; }).reverse(),
+      running = 0, saldos = {}, hist = "";
+  movs.forEach(function(m){ running += Number(m.valor) || 0; saldos[m.id] = running; });
+  lista.forEach(function(m){
+    var pos = (Number(m.valor) || 0) >= 0, dt = m.data ? new Date(m.data + "T12:00:00").toLocaleDateString("pt-BR") : "Data não informada";
+    hist += '<div class="nx-mov' + (pos ? "" : " neg") + '"><i>' + (pos ? "+" : "−") + '</i><span><b>' + escHTML(m.descricao || "Movimentação") + '</b><small>' + dt + (m.tipo === "ajuste" ? " · ajuste" : "") + ' · saldo após ' + RM(saldos[m.id] || 0) + '</small></span><strong>' + (pos ? "+" : "−") + RM(Math.abs(Number(m.valor) || 0)) + '</strong></div>';
+  });
+  h += '<div class="nx-card" style="gap:4px">' + nxH2("Histórico", lista.length ? lista.length + (lista.length === 1 ? " lançamento" : " lançamentos") : "") +
+    (hist ? '<div>' + hist + '</div>' : '<small class="nx-mut" style="padding-top:6px">Ainda não há movimentações neste mês. Quando você marca diárias e contas, elas aparecem aqui.</small>') + '</div>';
+  var dias = "";
+  s.forEach(function(x){
+    dias += '<div class="row' + (x.d == tdd ? " hj" : "") + '" style="align-items:flex-start"><div class="grow"><b>' + WN[new Date(c.Y, c.M - 1, x.d).getDay()] + ' ' + x.d + '</b><small>' + (ic("tipoRenda") === "diaria" && x.wk ? "Separou " + R(x.dep) + " no pote" : "") + '</small>' +
+      x.ev.map(function(e){ return '<small style="color:' + (e.in ? "var(--ok)" : "var(--bad)") + '">' + (e.in ? "+ " : "− ") + escHTML(e.n) + " " + R(e.a) + '</small>'; }).join("") +
+      (ic("tipoRenda") === "diaria" && x.wk ? '<small>Gastei do pra mim: ' + inp("g", x.d, "g", (S.gp || {})[S.ym + "d" + x.d] || 0, "number") + '</small>' : '') +
+      '</div><div class="rt"><small>Pote previsto</small><b style="color:var(--c)">' + R(x.pote) + '</b><small>Pra mim</small><b style="color:var(--ink)">' + R(x.mim) + '</b></div></div>';
+  });
+  h += secao("prevdia", "📈", "Previsão dia a dia", "pote e pra você no fim de cada dia", dias, false);
+  return '<div class="nx">' + h + '</div>';
+}
+
+// ---------- CONTAS ----------
+function vContasN() {
+  var c = calc(), rs = RS(c), LB = S.bills.filter(function(b){ return act(b, S.ym); }).map(function(b){ return eff(b, S.ym); }),
+      h = nxCab() + '<div class="nx-resumo"><span>' + LB.length + (LB.length === 1 ? " conta" : " contas") + ' em ' + MS[c.M - 1] + '</span><b>' + RM(rs.tT) + '</b></div>';
+  if (!LB.length) h += '<div class="nx-card nx-vazio">Nenhuma conta ativa neste mês. Toque em “Nova conta” pra começar.</div>';
+  LB.forEach(function(b){
+    var cl = (c.L || []).filter(function(z){ return z.id === b.id; })[0] || b,
+        sub = b.t === "dd" ? "Diária · " + RM(b.a) + " por dia" : (b.t === "s" ? "Semanal · " + RM(b.a) + " por semana" : "Mensal · vence dia " + (b.d || 1)),
+        val = b.t === "dd" ? RM(cl.tt || 0) : (b.t === "s" ? RM(cl.monthTotal || 0) : RM(b.a));
+    if (CONTA_ABERTA === b.id) {
+      h += '<div class="nx-card nx-edit"><button class="nx-edit-top" data-a="cabre" data-i="' + b.id + '" aria-expanded="true"><span>Editando: ' + escHTML(b.n) + '</span><i>Fechar</i></button>' +
+        '<div class="nx-g2"><label class="nx-field">Nome' + inp("b", b.id, "n", b.n, "text") + '</label>' +
+        '<label class="nx-field">' + (b.t == "dd" ? "Valor por dia (R$)" : (b.t == "s" ? "Valor por semana (R$)" : "Valor (R$)")) + inp("b", b.id, "a", b.a, "number") + '</label></div>' +
+        '<span class="nx-rot">Tipo</span><div class="nx-seg">' +
+        [["m", "Mensal"], ["s", "Semanal"], ["dd", "Diária"]].map(function(o){ return '<button data-a="btipo" data-i="' + b.id + '" data-v="' + o[0] + '" class="' + (b.t === o[0] ? "on" : "") + '" aria-pressed="' + (b.t === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div>' +
+        '<div class="nx-bdays">' + billDaysUI(b) + '</div>' +
+        '<label class="nx-field">Termina (opcional)' + inp("b", b.id, "f", b.f || "", "month") + '</label>' +
+        '<small class="nx-mut">Conta desde ' + mNome(b.i) + '. Mudanças valem de ' + mNome(S.ym) + ' em diante.</small>' +
+        '<button class="nx-btn-del" data-a="delb" data-i="' + b.id + '">Remover a partir de ' + mNome(S.ym) + '</button></div>';
+    } else {
+      h += '<button class="nx-item" data-a="cabre" data-i="' + b.id + '" aria-expanded="false"><span><b>' + escHTML(b.n) + '</b><small>' + sub + '</small></span><strong>' + val + '</strong><i aria-hidden="true">›</i></button>';
+    }
+  });
+  h += '<button class="nx-btn" data-a="addb">+ Nova conta</button>';
+  return '<div class="nx">' + h + '</div>';
+}
+
+// ---------- AJUDA ----------
+function vAjudaN() {
+  var regras = [
+    ["Pote não é o seu dinheiro.", "É a reserva das contas do mês. O que é seu para gastar aparece como “pra você”."],
+    ["Marque no dia em que aconteceu.", "Recebeu a diária? Marque. Pagou uma conta? Marque. O app só sabe o que você marca."],
+    ["Informe a data real do pagamento.", "É ela que decide em que dia o saldo cai."],
+    ["Não bateu? Acerte com a realidade.", "Na aba Mês, em “Mais detalhes e ferramentas”. Não invente movimentações pra compensar."],
+    ["Toque com atenção nos dias de diária.", "1 toque = fiz · 2 = faltei · 3 = volta ao normal. Errou? Use o “Desfazer” que aparece por 10 segundos."],
+    ["Faça backup antes de mudar muito.", "⚙ Configurações → Backups automáticos."]
+  ], lst = "";
+  regras.forEach(function(r, k){ lst += '<div class="nx-regra"><i>' + (k + 1) + '</i><span><b>' + r[0] + '</b><small>' + r[1] + '</small></span></div>'; });
+  function bloco(t) { return '<div class="note card" style="line-height:1.65">' + t + '</div>'; }
+  var abas = '<div class="note help-gl">' +
+    '<div><b>Renda:</b> como você recebe (diária, quinzena ou salário), os dias de trabalho, faltas, diárias extras e outras rendas.</div>' +
+    '<div><b>Mês:</b> quanto você pode gastar hoje, o pote, o que é pra você e as próximas contas. Em “Mais detalhes” ficam o gasto de hoje, o “Acertar com a realidade”, os vencimentos e os gráficos.</div>' +
+    '<div><b>Calendário:</b> toque num dia para ver e marcar o que aconteceu. Ao marcar uma conta, o app pergunta o dia em que você pagou.</div>' +
+    '<div><b>Saldo:</b> a previsão do mês e o saldo real do pote, com o histórico do que você registrou.</div>' +
+    '<div><b>Contas:</b> cada despesa com valor e vencimento. Toque numa conta pra editar.</div></div>';
+  var h = nxCab("Ajuda") +
+    '<div class="nx-hero-t"><h2>Como funciona</h2><p>O app é um caderno que faz as contas por você. Ele usa o que você cadastra e marca: os números são uma <b>previsão</b> até você confirmar o que aconteceu.</p></div>' +
+    '<button class="nx-btn" data-a="guia">Rever o guia de boas-vindas</button>' +
+    '<div class="nx-card" style="gap:6px">' + nxH2("As 6 regras que evitam erro") + '<div>' + lst + '</div></div>' +
+    secao("aj-palavras", "🧩", "As palavras do app", "pote, pra você, separar, previsto × real", '<div class="note help-gl">' +
+      '<div><b>Pote:</b> o dinheiro separado para pagar as contas do mês. Cada conta paga sai dele.</div>' +
+      '<div><b>Pra você / Sobra em mãos:</b> o que não é do pote. “Quanto posso gastar hoje” é essa sobra dividida pelos dias que faltam.</div>' +
+      '<div><b>Separar:</b> em cada diária, o app diz quanto mandar para o pote. É o mínimo para cobrir cada vencimento, mais 20% de folga.</div>' +
+      '<div><b>Previsto × real:</b> previsto é o que o app espera; real é o que você confirmou marcando.</div>' +
+      '<div><b>Vencimento × pagamento:</b> vencimento é o dia limite; pagamento é o dia em que você pagou.</div>' +
+      '<div><b>Diária extra / Faltei:</b> extra é diária num dia de folga; faltei tira o dia do plano.</div></div>', false) +
+    secao("aj-abas", "🗂️", "O que tem em cada aba", "renda, mês, calendário, saldo e contas", abas, false) +
+    secao("aj-rotina", "🔁", "Rotina do dia a dia", "5 passos simples", bloco('1) Receba a diária e marque o dia. 2) Separe pro pote o valor que o app indica. 3) Pagou uma conta? Marque e confirme a data. 4) Se gastou do que é seu, registre em “Gastei hoje”. 5) De vez em quando, compare com o banco; se estiver diferente, use “Acertar com a realidade”.'), false) +
+    secao("aj-bater", "🧭", "Quando os números não batem", "o que conferir primeiro", bloco('• Veja se há uma diária extra ou uma falta marcada sem querer (aba Renda).<br>• Veja se alguma conta paga está no dia errado (aba Calendário).<br>• Veja se falta marcar alguma diária recebida.<br>• O “pra você” mostra dinheiro que você não tem? Veja se “Somar o que sobrou do mês anterior” está ligado (aba Mês → Mais detalhes).<br>• Se ainda estiver diferente, use “Acertar com a realidade”. O valor informado vale como o saldo do <b>fim de hoje</b>.'), false) +
+    secao("aj-dados", "💾", "Seus dados e os backups", "nuvem, restaurar e baixar", bloco('Seus dados ficam na sua conta, na nuvem. Entre sempre com o mesmo e-mail. A cada alteração o app guarda um backup (no máximo um a cada 10 minutos): ficam todos os das últimas 48 horas e um por dia até 45 dias. Em ⚙ Configurações → Backups automáticos você pode <b>restaurar</b>, <b>baixar</b> ou <b>copiar</b> qualquer um.'), false) +
+    '<small class="nx-mut" style="padding:0 4px">O app não acessa a sua conta no banco. Os resultados dependem do que você cadastra e marca: confira sempre com o seu dinheiro de verdade.</small>';
+  return '<div class="nx">' + h + '</div>';
+}
+
 function vMes() {
   var c = calc(),
       h = '<div class="nav"><button data-a="pm">‹</button><b>' + MS[c.M-1] + ' de ' + c.Y + '</b><button data-a="nm">›</button></div>';
@@ -2996,7 +3351,7 @@ function draw() {
     return '<button data-a="tab" data-i="'+i+'" class="'+(i==tab?"on":"")+'" aria-label="'+item.name+'"><span class="tab-icon">'+item.icon+'</span><span class="tab-label">'+nome+'</span></button>';
   }).join("");
   fixBottomNavigation();
-  document.getElementById("view").innerHTML = [vRenda, vMes, vCalendario, vSaldo, vContas, vAjuda][tab]();
+  document.getElementById("view").innerHTML = (estiloNovo() ? [vRendaN, vMes, vCalendarioN, vSaldoN, vContasN, vAjudaN] : [vRenda, vMes, vCalendario, vSaldo, vContas, vAjuda])[tab]();
   if (tab === 1) {
     var chartCalc = calc();
     renderDashboardCharts(chartCalc, RS(chartCalc));
@@ -3087,6 +3442,12 @@ document.addEventListener("click", async function(e){
   else if (a == "sec") { secToggle(i); return; }
   else if (a == "sectodos") { secTodos(); return; }
   else if (a == "cfg") { openSettings(); return; }
+  else if (a == "cabre") { CONTA_ABERTA = CONTA_ABERTA === i ? null : i; draw(); return; }
+  else if (a == "tipo") setC("tipoRenda", t.dataset.v);
+  else if (a == "btipo") {
+    var obt = S.bills.filter(function(z){ return z.id == i; })[0];
+    if (obt) { var vt = t.dataset.v; obt.v = obt.v || {}; obt.v[S.ym] = obt.v[S.ym] || {}; obt.v[S.ym].t = vt; if (vt == "m" && !obt.d) obt.d = 1; if (vt == "dd") obt.v[S.ym].wd = []; }
+  }
   else if (a == "tvenc") VOPEN = !VOPEN;
   else if (a == "tog") {
     var k = S.ym + i, vaiMarcar = !S.paid[k], rawKey = i, detalhe = detalhePagamento(k);
@@ -3217,7 +3578,7 @@ document.addEventListener("click", async function(e){
       uiAlert("Este navegador não suporta notificações.", { title: "Avisos" });
     }
   }
-  else if (a == "addb") S.bills.push({ id: "b" + Date.now(), n: "Nova conta", a: 0, d: 1, t: "m", i: S.ym, f: "", v: {} });
+  else if (a == "addb") { var nid = "b" + Date.now(); S.bills.push({ id: nid, n: "Nova conta", a: 0, d: 1, t: "m", i: S.ym, f: "", v: {} }); CONTA_ABERTA = nid; }
   else if (a == "addx") S.ex.push({ id: "x" + Date.now(), n: "Nova renda", a: 0, d: 1, i: S.ym, f: "", v: {} });
   else if (a == "delb" || a == "delx") {
     var key = a == "delb" ? "bills" : "ex", o = S[key].filter(function(z){ return z.id == i; })[0];
