@@ -47,6 +47,9 @@ h2{font-size:18px;margin-bottom:8px}h3{font-size:15px}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
 .user-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--card2);border:1px solid var(--line)}
 .settings-button,.settings-close{width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);font-size:17px}
+.help-button{height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--card2);color:var(--ink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;animation:mfBreathe 3.2s ease-in-out infinite}
+.help-button .help-q{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c);font-size:13px;font-weight:800}
+.nx-bhead-bt .help-button{width:auto;padding:0 14px;background:#1f1f1f;color:#e7e5e4}
 .logout-button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:13px}
 /* abas inferiores */
 .tabs{background:var(--bg);border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:2px}
@@ -326,10 +329,13 @@ html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) #notif-
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .hdr-date{display:block;font-size:13px;color:var(--mut)}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .welcome-copy h1{font-size:24px;font-weight:700}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .settings-button{width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .help-button{height:44px}
 html[data-palette=claro] .app-topbar{margin:calc(-14px - env(safe-area-inset-top,0px)) -16px 0;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 10px;background:var(--c);color:#fff}
 html[data-palette=claro] .hdr-date{color:#dbe6ff}
 html[data-palette=claro] .welcome-copy h1{font-size:22px}
 html[data-palette=claro] .settings-button{background:rgba(255,255,255,.16);border:0;color:#fff}
+html[data-palette=claro] .help-button{background:rgba(255,255,255,.16);border:0;color:#fff}
+html[data-palette=claro] .help-button .help-q{background:rgba(255,255,255,.28);color:#fff}
 html[data-palette=claro] #sync{margin:0 -16px;padding:0 16px 6px;background:var(--c);color:#dbe6ff}
 html[data-palette=claro] body:not([data-tab="1"]) #sync{margin-bottom:14px}
 html[data-palette=blocos] .app-topbar{display:none}
@@ -792,7 +798,7 @@ body{background:var(--bg)}
     </div>
     <div class="topbar-actions">
       <div class="user-avatar" id="user-avatar" aria-label="Perfil do usuário">U</div>
-      <button id="help-open" class="settings-button" type="button" aria-label="Abrir ajuda" title="Ajuda">?</button>
+      <button id="help-open" class="help-button" type="button" aria-label="Abrir ajuda — entenda como funciona" title="Ajuda — entenda como funciona"><span class="help-q" aria-hidden="true">?</span> Ajuda</button>
       <button id="settings-open" class="settings-button" type="button" aria-label="Abrir configurações" title="Configurações">⚙</button>
       <button id="logout-btn" class="logout-button" type="button">Sair</button>
     </div>
@@ -2614,7 +2620,7 @@ function nxCab(titulo) {
     if (!titulo && +p[0] !== new Date().getFullYear()) t += " " + p[0];
     return '<div class="nx-bhead"><h1>' + t + '</h1><div class="nx-bhead-bt">' +
       (titulo ? '' : '<button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button>') +
-      '<button data-a="ajuda" aria-label="Ajuda">' + ICO.ajuda + '</button><button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
+      '<button data-a="ajuda" class="help-button" aria-label="Ajuda — entenda como funciona">' + ICO.ajuda + ' Ajuda</button><button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
   }
   if (titulo) return '';
   if (st === "claro") return '<div class="nx-chead"><h2>' + nxMesCap() + '</h2><div><button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button></div></div>';
