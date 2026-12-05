@@ -792,6 +792,7 @@ body{background:var(--bg)}
     </div>
     <div class="topbar-actions">
       <div class="user-avatar" id="user-avatar" aria-label="Perfil do usuário">U</div>
+      <button id="help-open" class="settings-button" type="button" aria-label="Abrir ajuda" title="Ajuda">?</button>
       <button id="settings-open" class="settings-button" type="button" aria-label="Abrir configurações" title="Configurações">⚙</button>
       <button id="logout-btn" class="logout-button" type="button">Sair</button>
     </div>
@@ -821,7 +822,7 @@ body{background:var(--bg)}
     </section>
     <section class="settings-section">
       <h3>🚀 Tela inicial</h3><p class="settings-help">Escolha qual seção será aberta automaticamente quando você entrar no aplicativo.</p>
-      <div class="settings-row start-tab-row"><p>Começar em</p><select id="settings-start-tab" class="settings-select"><option value="0">Renda</option><option value="1">Mês</option><option value="2">Calendário</option><option value="3">Saldo</option><option value="4">Contas</option></select></div>
+      <div class="settings-row start-tab-row"><p>Começar em</p><select id="settings-start-tab" class="settings-select"><option value="0">Renda</option><option value="1">Mês</option><option value="2">Calendário</option><option value="3">Saldo</option><option value="4">Contas</option><option value="5">Metas</option></select></div>
       <p class="settings-help" id="settings-start-tab-status" aria-live="polite">A preferência fica salva nesta conta e neste aparelho.</p>
     </section>
     <section class="settings-section">
@@ -886,9 +887,24 @@ var unsubscribeSync = null;
 var LASTAV = [],
     MS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
     WN = ["dom","seg","ter","qua","qui","sex","sáb"],
-    tab = 1, selDay = 0, VOPEN = false,
+    tab = 1, selDay = 0, VOPEN = false, AJUDA_ABERTA = false,
     currentYM = new Date().getFullYear() + "-" + ("0" + (new Date().getMonth() + 1)).slice(-2),
     S = createEmptyState();
+
+// Tela de Ajuda: abre por cima da aba atual (não troca a aba) e o botão
+// voltar do aparelho/navegador fecha ela, usando o mesmo BACK do app.
+function abrirAjuda() {
+  if (AJUDA_ABERTA) return;
+  AJUDA_ABERTA = true;
+  backAbrir("ajuda", function(){ AJUDA_ABERTA = false; draw(); });
+  draw();
+}
+function fecharAjuda() {
+  if (!AJUDA_ABERTA) return;
+  AJUDA_ABERTA = false;
+  backFechouPelaUI("ajuda");
+  draw();
+}
 
 function createEmptyState() {
   return {
@@ -1036,13 +1052,13 @@ function updateProfileHeader(user) {
 function startTabStorageKey(){ return "plano-start-tab-" + (currentUserUid || "guest"); }
 function readStartTab(){
   var n=1;try{var raw=localStorage.getItem(startTabStorageKey());if(raw!==null)n=parseInt(raw,10);}catch(e){}
-  return Number.isInteger(n)&&n>=0&&n<=4?n:1;
+  return Number.isInteger(n)&&n>=0&&n<=5?n:1;
 }
 function saveStartTab(value){
-  var n=parseInt(value,10);if(!Number.isInteger(n)||n<0||n>4)n=1;
+  var n=parseInt(value,10);if(!Number.isInteger(n)||n<0||n>5)n=1;
   try{localStorage.setItem(startTabStorageKey(),String(n));}catch(e){}
   tab=n;draw();
-  var st=document.getElementById("settings-start-tab-status");if(st)st.textContent="Tela inicial salva: "+["Renda","Mês","Calendário","Saldo","Contas"][n]+".";
+  var st=document.getElementById("settings-start-tab-status");if(st)st.textContent="Tela inicial salva: "+["Renda","Mês","Calendário","Saldo","Contas","Metas"][n]+".";
 }
 function paletteStorageKey(){ return "plano-palette-" + (currentUserUid || "guest"); }
 function fixBottomNavigation(){
@@ -1841,6 +1857,7 @@ document.getElementById("logout-btn").addEventListener("click", function(){
   auth.signOut();
 });
  document.getElementById("settings-open").addEventListener("click",openSettings);
+ var helpBtn = document.getElementById("help-open"); if (helpBtn) helpBtn.addEventListener("click", abrirAjuda);
 document.getElementById("settings-close").addEventListener("click",closeSettings);
 document.getElementById("settings-overlay").addEventListener("click",function(e){if(e.target===this)closeSettings();});
 document.getElementById("settings-delete").addEventListener("click",deleteCurrentAccount);
@@ -2392,6 +2409,7 @@ function RM(n) {
 }
 var ICO = {
   cfg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  ajuda: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.8-1.5 1.4-1.5 2.5M12 17h.01"/></svg>',
   pote: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   voce: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>'
 };
@@ -2596,7 +2614,7 @@ function nxCab(titulo) {
     if (!titulo && +p[0] !== new Date().getFullYear()) t += " " + p[0];
     return '<div class="nx-bhead"><h1>' + t + '</h1><div class="nx-bhead-bt">' +
       (titulo ? '' : '<button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button>') +
-      '<button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
+      '<button data-a="ajuda" aria-label="Ajuda">' + ICO.ajuda + '</button><button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
   }
   if (titulo) return '';
   if (st === "claro") return '<div class="nx-chead"><h2>' + nxMesCap() + '</h2><div><button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button></div></div>';
@@ -2854,6 +2872,14 @@ function cofrinhoHTML(novo) {
   return h;
 }
 
+// ---------- METAS ----------
+function vMetasN() {
+  return '<div class="nx">' + nxCab("Metas") + cofrinhoHTML(true) + '</div>';
+}
+function vMetas() {
+  return cofrinhoHTML(false);
+}
+
 // ---------- SALDO ----------
 function vSaldoN() {
   var c = calc(), s = c.days, vs = [0], W = 310, H = 140, h = nxCab();
@@ -2885,7 +2911,6 @@ function vSaldoN() {
     var pos = (Number(m.valor) || 0) >= 0, dt = m.data ? new Date(m.data + "T12:00:00").toLocaleDateString("pt-BR") : "Data não informada";
     hist += '<div class="nx-mov' + (pos ? "" : " neg") + '"><i>' + (pos ? "+" : "−") + '</i><span><b>' + escHTML(m.descricao || "Movimentação") + '</b><small>' + dt + (m.tipo === "ajuste" ? " · ajuste" : "") + ' · saldo após ' + RM(saldos[m.id] || 0) + '</small></span><strong>' + (pos ? "+" : "−") + RM(Math.abs(Number(m.valor) || 0)) + '</strong></div>';
   });
-  h += cofrinhoHTML(true);
   h += '<div class="nx-card" style="gap:4px">' + nxH2("Histórico", lista.length ? lista.length + (lista.length === 1 ? " lançamento" : " lançamentos") : "") +
     (hist ? '<div>' + hist + '</div>' : '<small class="nx-mut" style="padding-top:6px">Ainda não há movimentações neste mês. Quando você marca diárias e contas, elas aparecem aqui.</small>') + '</div>';
   var dias = "";
@@ -2942,7 +2967,8 @@ function vAjudaN() {
     '<div><b>Renda:</b> como você recebe (diária, quinzena ou salário), os dias de trabalho, faltas, diárias extras e outras rendas.</div>' +
     '<div><b>Mês:</b> quanto você pode gastar hoje, o pote, o que é pra você e as próximas contas. Em “Mais detalhes” ficam o gasto de hoje, o “Acertar com a realidade”, os vencimentos e os gráficos.</div>' +
     '<div><b>Calendário:</b> toque num dia para ver e marcar o que aconteceu. Ao marcar uma conta, o app pergunta o dia em que você pagou.</div>' +
-    '<div><b>Saldo:</b> a previsão do mês, o saldo real do pote, o Cofrinho com suas metas e o histórico do que você registrou.</div>' +
+    '<div><b>Saldo:</b> a previsão do mês, o saldo real do pote e o histórico do que você registrou.</div>' +
+    '<div><b>Metas:</b> o Cofrinho com suas metas, a foto de capa, o prazo e quanto guardar por dia pra bater cada uma.</div>' +
     '<div><b>Contas:</b> cada despesa com valor e vencimento. Toque numa conta pra editar.</div></div>';
   var h = nxCab("Ajuda") +
     '<div class="nx-hero-t"><h2>Como funciona</h2><p>O app é um caderno que faz as contas por você. Ele usa o que você cadastra e marca: os números são uma <b>previsão</b> até você confirmar o que aconteceu.</p></div>' +
@@ -3466,7 +3492,6 @@ function vSaldo() {
   h += '<div class="card"><b>💰 Saldo real do Pote</b><div style="font-size:27px;font-weight:800;color:var(--c);margin:6px 0">' + R(saldoReal) + '</div><div class="note">Este valor considera o saldo inicial/correções e as movimentações lançadas no extrato. Não mistura previsões com dinheiro confirmado.</div>';
   h += '<div class="g2" style="margin-top:10px"><button class="add" data-a="movin" style="margin:0">＋ Registrar entrada</button><button class="add" data-a="movout" style="margin:0">− Registrar saída</button></div><button class="add" data-a="movset" style="margin-top:8px">Ajustar saldo real do Pote</button></div>';
   var mesKey = S.ym || currentYM, lista = movs.filter(function(m){ return (m.data||"").slice(0,7) === mesKey; }).reverse();
-  h += cofrinhoHTML(false);
   h += '<div class="card"><b>📒 Histórico de movimentações</b>';
   if (!lista.length) h += '<p class="note">Ainda não há movimentações reais registradas neste mês. Use os botões acima para lançar entradas e saídas.</p>';
   else {
@@ -3682,6 +3707,7 @@ function vAjuda() {
   h += card('3. Calendário — cada dia com a sua tarefa', 'Cada dia mostra as diárias (verde) e as contas (amarelo). Toque em um dia para ver o resumo dele e marcar o que aconteceu. Ao marcar uma conta como paga, o app pergunta o dia em que você pagou. Se você marcar vários dias antigos de uma vez, confira a data de cada um, para não acumular tudo no mesmo dia.', '2');
   h += card('4. Saldo — acompanhar a evolução', 'O gráfico mostra a previsão do pote e do dinheiro pra você ao longo do mês. É uma régua de previsão, não o saldo do seu banco. Para saber o dinheiro de verdade, confira o saldo real e o extrato.', '3');
   h += card('5. Contas — para onde o dinheiro vai', 'Cadastre cada despesa com valor e vencimento. Pode ser mensal, semanal ou diária. O app distribui as contas pelo calendário e calcula quanto precisa ficar no pote. Marcar como paga desconta a conta uma única vez.', '4');
+  h += card('6. Metas — o Cofrinho', 'Crie uma meta com valor e prazo, escolha a foto de capa e veja quanto guardar por dia, por semana e por mês pra bater a meta. O app calcula usando a sua renda menos as contas, e avisa se cabe no seu plano. Guardar numa meta não mexe no saldo do pote, é só o controle da meta.', '5');
   h += card('Rotina simples do dia a dia', '1) Receba a diária e marque o dia. 2) Separe pro pote o valor que o app indica. 3) Pagou uma conta? Marque e confirme a data. 4) Se gastou do que é seu, registre em “Gastei hoje”. 5) De vez em quando, compare com o banco; se estiver diferente, use “Acertar com a realidade”.');
   h += card('Quando os números não batem', '• Veja se há uma diária extra ou uma falta marcada sem querer (aba Renda).<br>• Veja se alguma conta paga está no dia errado (aba Calendário).<br>• Veja se falta marcar alguma diária recebida.<br>• O “pra você” mostra muito dinheiro que você não tem? Veja se “Somar o que sobrou do mês anterior” está ligado (aba Mês). Essa sobra é calculada pelas marcações e não sabe dos gastos que você não registrou.<br>• Se ainda estiver diferente, use “Acertar com a realidade”. O app trata o valor informado como o saldo do <b>fim de hoje</b>: se ainda vai pagar uma conta hoje, informe o que vai sobrar depois dela.');
   h += card('💾 Seus dados e os backups', 'Seus dados ficam na sua conta, na nuvem. Entre sempre com o mesmo e-mail ou método de login. A cada alteração o app guarda um backup (no máximo um a cada 10 minutos): ficam todos os das últimas 48 horas e um por dia até 45 dias. Em ⚙ Configurações → Backups automáticos você pode <b>restaurar</b>, <b>baixar</b> ou <b>copiar</b> qualquer um. Ao restaurar, o app guarda antes uma cópia dos dados atuais.');
@@ -3697,7 +3723,7 @@ function draw() {
     {name:"Calendário", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 2.8v3.5M16 2.8v3.5M3.5 9h17M8 13h2M14 13h2M8 16.5h2M14 16.5h2"/></svg>'},
     {name:"Saldo", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19.5h17M5.5 17V10h4v7M10.5 17V5h4v12M15.5 17v-4h4v4"/></svg>'},
     {name:"Contas", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9.5h17M7 14h4"/></svg>'},
-    {name:"Ajuda", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.8-1.5 1.4-1.5 2.5M12 17h.01"/></svg>'}
+    {name:"Metas", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'}
   ];
   document.body.setAttribute("data-tab", String(tab));
   try { var hd = new Date(), hdEl = document.getElementById("hdr-date"); if (hdEl) hdEl.textContent = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][hd.getDay()] + ", " + hd.getDate() + " de " + MS[hd.getMonth()]; } catch(eD) {}
@@ -3707,8 +3733,12 @@ function draw() {
     return '<button data-a="tab" data-i="'+i+'" class="'+(i==tab?"on":"")+'" aria-label="'+item.name+'"><span class="tab-icon">'+item.icon+'</span><span class="tab-label">'+nome+'</span></button>';
   }).join("");
   fixBottomNavigation();
-  document.getElementById("view").innerHTML = (estiloNovo() ? [vRendaN, vMes, vCalendarioN, vSaldoN, vContasN, vAjudaN] : [vRenda, vMes, vCalendario, vSaldo, vContas, vAjuda])[tab]();
-  if (tab === 1) {
+  if (AJUDA_ABERTA) {
+    document.getElementById("view").innerHTML = '<button class="add" data-a="ajudafechar" style="margin-bottom:12px">‹ Voltar</button>' + (estiloNovo() ? vAjudaN() : vAjuda());
+  } else {
+    document.getElementById("view").innerHTML = (estiloNovo() ? [vRendaN, vMes, vCalendarioN, vSaldoN, vContasN, vMetasN] : [vRenda, vMes, vCalendario, vSaldo, vContas, vMetas])[tab]();
+  }
+  if (tab === 1 && !AJUDA_ABERTA) {
     var chartCalc = calc();
     renderDashboardCharts(chartCalc, RS(chartCalc));
   } else {
@@ -3787,7 +3817,7 @@ document.addEventListener("click", async function(e){
   var undoSnap = UNDO_ACOES.indexOf(a) >= 0 ? snapUndo() : null;
   var hojeAntes = null;
   if (a == "tog" && /^d\d+$/.test(i || "") && S.ym === currentYM) { try { var eA = estadoHoje(); hojeAntes = { pote: eA.pote, mim: eA.mim }; } catch(eH) {} }
-  if (a == "tab") { tab = +i; try{localStorage.setItem(startTabStorageKey(),String(tab));}catch(e){} }
+  if (a == "tab") { if (AJUDA_ABERTA) { AJUDA_ABERTA = false; backFechouPelaUI("ajuda"); } tab = +i; try{localStorage.setItem(startTabStorageKey(),String(tab));}catch(e){} }
   else if (a == "pm" || a == "nm") {
     var p = S.ym.split("-"), d = new Date(+p[0], +p[1] - 1 + (a == "nm" ? 1 : -1), 1);
     S.ym = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
@@ -3798,6 +3828,8 @@ document.addEventListener("click", async function(e){
   else if (a == "sec") { secToggle(i); return; }
   else if (a == "sectodos") { secTodos(); return; }
   else if (a == "cfg") { openSettings(); return; }
+  else if (a == "ajuda") { abrirAjuda(); return; }
+  else if (a == "ajudafechar") { fecharAjuda(); return; }
   else if (a == "cabre") { CONTA_ABERTA = CONTA_ABERTA === i ? null : i; draw(); return; }
   else if (a == "tipo") setC("tipoRenda", t.dataset.v);
   else if (a == "btipo") {
