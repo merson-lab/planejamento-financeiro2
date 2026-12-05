@@ -664,6 +664,13 @@ html.lite #view>*,html.lite .lg-card>*{animation-duration:.2s}
 .cf-coverprev{height:110px;border-radius:16px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 html[data-palette=blocos] .cf-card{border-radius:24px}
 
+
+.cf-plano{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:13px;line-height:1.5}
+.cf-plano b{color:var(--ink)}
+.cf-plano .ok{color:var(--ok);font-weight:700}
+.cf-plano .warn{color:var(--warn);font-weight:700}
+.cf-plano small{color:var(--mut)}
+
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
@@ -2710,7 +2717,7 @@ function vCalendarioN() {
 // dos dados (localStorage + Firestore), sem mexer no saldo do pote:
 // guardar aqui é só o controle da meta, não um lançamento no extrato.
 // ==========================================
-var CF_FORM = false, CF_TMP = { nome: "", meta: "", capa: "viagem" };
+var CF_FORM = false, CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" };
 var CF_CAPAS = [
   { id: "viagem", nome: "Viagem", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" },
   { id: "carro", nome: "Carro", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=60" },
@@ -2728,6 +2735,66 @@ var CF_CAPAS = [
 function cfCapa(id) { var c = CF_CAPAS.filter(function(x){ return x.id === id; })[0]; return c || CF_CAPAS[4]; }
 function cfLista() { return Array.isArray(S.cofrinho) ? S.cofrinho : []; }
 function cfTotalGuardado() { return cfLista().reduce(function(t, g){ return t + (Number(g.guardado) || 0); }, 0); }
+
+// ---------- PLANO DA META: quanto guardar por dia até o prazo ----------
+// Usa o mesmo calc() do app, mês a mês, sem mudar nenhum dado:
+// renda (diária/quinzena/mês) - contas - gastos já marcados = "pra mim"
+// que sobra até o prazo. O mês atual conta só do dia de hoje em diante.
+// Outras metas com prazo até essa mesma data entram na conta, pra não
+// prometer o mesmo dinheiro duas vezes. S.ym é sempre restaurado.
+function cfDiasAte(prazoISO) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(prazoISO || ""))) return null;
+  var hoje = new Date(); hoje.setHours(12, 0, 0, 0);
+  var fim = new Date(String(prazoISO) + "T12:00:00");
+  if (isNaN(fim.getTime())) return null;
+  return Math.round((fim.getTime() - hoje.getTime()) / 86400000);
+}
+function cfPlano(g) {
+  var meta = Number(g.meta) || 0, guardado = Number(g.guardado) || 0,
+      falta = Math.max(0, meta - guardado), dias = cfDiasAte(g.prazo);
+  if (!g.prazo || dias === null || meta <= 0) return null;
+  if (falta <= 0.004) return { dias: dias, falta: 0, porDia: 0, porSemana: 0, porMes: 0, sobra: 0, sobraLivre: 0, cabe: true, batida: true };
+  var hoje = new Date(), ymAtual = hoje.getFullYear() + "-" + ("0" + (hoje.getMonth() + 1)).slice(-2),
+      ymFim = String(g.prazo).slice(0, 7), ymSalvo = S.ym, sobra = 0, meses = 0, mediaMensal = 0, contados = 0;
+  try {
+    var ym = ymAtual;
+    while (ym <= ymFim && meses < 24) {
+      S.ym = ym;
+      var c = calc();
+      // "pra mim" gerado no mês = o que sobra no fim do mês menos o que já tinha no começo.
+      var gerado = (Number(c.endMim) || 0) - (Number(c.mim0) || 0);
+      if (ym === ymAtual) {
+        // No mês atual, só conta do dia de hoje em diante.
+        var dHoje = hoje.getDate(), mimHoje = (c.days && c.days[dHoje - 1]) ? (Number(c.days[dHoje - 1].mim) || 0) : (Number(c.mim0) || 0);
+        gerado = (Number(c.endMim) || 0) - mimHoje;
+      } else if (ym === ymFim) {
+        // No mês do prazo, só conta até o dia do prazo, não o mês inteiro.
+        var dPrazo = Number(String(g.prazo).slice(8, 10)), mimAte = (c.days && c.days[dPrazo - 1]) ? (Number(c.days[dPrazo - 1].mim) || 0) : (Number(c.endMim) || 0);
+        gerado = mimAte - (Number(c.mim0) || 0);
+      }
+      sobra += gerado; mediaMensal += gerado; contados++; meses++;
+      if (ym === ymFim) break;
+      var pp = ym.split("-"), nd = new Date(+pp[0], +pp[1], 1);
+      ym = nd.getFullYear() + "-" + ("0" + (nd.getMonth() + 1)).slice(-2);
+    }
+    if (meses < 24) {
+      // Prazo além de 24 meses: projeta com a média dos meses calculados.
+      var p2 = ymFim.split("-"), totalMeses = (Number(p2[0]) - hoje.getFullYear()) * 12 + (Number(p2[1]) - (hoje.getMonth() + 1)) + 1;
+      if (totalMeses > meses && contados > 0) sobra += (mediaMensal / contados) * (totalMeses - meses);
+    }
+  } catch (e) { sobra = 0; } finally { S.ym = ymSalvo; CC = {}; MC = {}; }
+  // Outras metas com prazo até essa data competem pelo mesmo "pra mim".
+  var outras = 0;
+  cfLista().forEach(function(o){
+    if (o.id === g.id || !o.prazo || o.prazo > g.prazo) return;
+    outras += Math.max(0, (Number(o.meta) || 0) - (Number(o.guardado) || 0));
+  });
+  var sobraLivre = sobra - outras, porDia = falta / Math.max(1, dias), porSemana = porDia * 7,
+      mesesRest = Math.max(1, Math.ceil(Math.max(1, dias) / 30));
+  return { dias: dias, falta: falta, porDia: porDia, porSemana: porSemana, porMes: falta / mesesRest,
+           sobra: sobra, sobraLivre: sobraLivre, outras: outras, cabe: sobraLivre >= falta - 0.004, batida: false };
+}
+
 function cofrinhoHTML(novo) {
   var fmt = novo ? RM : R, lista = cfLista(),
       total = cfTotalGuardado(), batidas = lista.filter(function(g){ return (Number(g.meta) || 0) > 0 && (Number(g.guardado) || 0) >= (Number(g.meta) || 0); }).length,
@@ -2746,6 +2813,7 @@ function cofrinhoHTML(novo) {
       '<div class="cf-coverprev" style="background-image:url(\'' + capaSel.img + '\')">' + escHTML(CF_TMP.nome || "Sua meta") + '</div>' +
       '<label class="nx-field">Nome da meta<input id="cf-nome" type="text" placeholder="Ex.: Viagem pra praia" value="' + escHTML(CF_TMP.nome) + '"></label>' +
       '<label class="nx-field">Quanto quer juntar (R$)<input id="cf-meta" type="number" inputmode="decimal" min="0" placeholder="Ex.: 1500" value="' + escHTML(CF_TMP.meta) + '"></label>' +
+      '<label class="nx-field">Prazo pra bater a meta (opcional)<input id="cf-prazo" type="date" value="' + escHTML(CF_TMP.prazo || "") + '"></label>' +
       '<span class="nx-rot">Foto de capa — toque pra escolher</span><div class="cf-capas">' +
       CF_CAPAS.map(function(c){ return '<button type="button" class="cf-capa' + (c.id === CF_TMP.capa ? " on" : "") + '" data-a="cfcapa" data-v="' + c.id + '" style="background-image:url(\'' + c.img + '\')" aria-label="Capa ' + c.nome + '"' + (novo ? "" : "") + '><span>' + c.nome + '</span></button>'; }).join("") + '</div>' +
       '<div class="nx-g2"><button class="nx-btn" data-a="cfcriar">Criar meta</button><button class="nx-btn2" data-a="cfcancelar">Cancelar</button></div></div>';
@@ -2764,6 +2832,17 @@ function cofrinhoHTML(novo) {
         '<div class="cf-body"><div class="cf-vals"><span>Guardado<b class="ok">' + fmt(guardado) + '</b></span><span>Meta<b>' + fmt(meta) + '</b></span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
         (batida ? '<div class="cf-done">✓ Meta batida! Você juntou tudo.</div>' : '<small class="cf-falta">Faltam <b>' + fmt(falta) + '</b> pra bater a meta.</small>') +
+        (function(){ var pl = cfPlano(g); if (!pl) return g.prazo ? '' : '';
+          var dataFmt = ""; try { dataFmt = new Date(g.prazo + "T12:00:00").toLocaleDateString("pt-BR"); } catch(e) { dataFmt = g.prazo; }
+          if (pl.batida) return '';
+          if (pl.dias < 0) return '<div class="cf-plano"><span class="warn">Prazo passou em ' + dataFmt + '.</span><small>Ainda faltam ' + fmt(pl.falta) + '. Escolha um novo prazo em Editar.</small></div>';
+          if (pl.dias === 0) return '<div class="cf-plano"><span>Prazo é <b>hoje</b> (' + dataFmt + ').</span><span>Guardar <b>' + fmt(pl.falta) + '</b> hoje pra bater.</span></div>';
+          var linha = '<span>Até <b>' + dataFmt + '</b> · ' + pl.dias + (pl.dias === 1 ? " dia" : " dias") + '</span>' +
+            '<span>Guardar <b>' + fmt(pl.porDia) + ' por dia</b> · ' + fmt(pl.porSemana) + ' por semana · ' + fmt(pl.porMes) + ' por mês</span>';
+          if (pl.cabe) linha += '<span class="ok">Cabe no seu plano.</span><small>Sobra pra você até lá: ' + fmt(pl.sobra) + (pl.outras > 0.004 ? ' · ' + fmt(pl.outras) + ' já reservado pra outras metas' : '') + ' · depois dessa meta sobra ' + fmt(Math.max(0, pl.sobraLivre - pl.falta)) + '.</small>';
+          else linha += '<span class="warn">Não cabe só com o que sobra.</span><small>Sobra pra você até lá: ' + fmt(pl.sobraLivre) + ' · faltam ' + fmt(pl.falta - pl.sobraLivre) + ' além da sobra. Aumente o prazo, diminua a meta ou corte um gasto.</small>';
+          return '<div class="cf-plano">' + linha + '</div>';
+        })() +
         '<div class="nx-g2"><button class="nx-btn" data-a="cfdep" data-i="' + g.id + '">+ Guardar</button><button class="nx-btn2" data-a="cfresg" data-i="' + g.id + '">Resgatar</button></div>' +
         '<div style="display:flex;gap:14px"><button class="cf-mini" data-a="cfedit" data-i="' + g.id + '">Editar</button><button class="cf-mini" data-a="cfdel" data-i="' + g.id + '" style="color:var(--bad)">Excluir meta</button></div>' +
         '</div></div>';
@@ -3419,7 +3498,7 @@ function escHTML(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, func
 function registrarMovimento(tipo, descricao, valor, data, ref) {
   S.movimentos = Array.isArray(S.movimentos) ? S.movimentos : [];
   S.cofrinho = Array.isArray(S.cofrinho) ? S.cofrinho : [];
-  S.cofrinho.forEach(function(g){ if (!g.id) g.id = "cf" + Date.now() + Math.floor(Math.random()*1000); g.nome = String(g.nome || "Minha meta"); g.meta = Math.max(0, Number(g.meta) || 0); g.guardado = Math.max(0, Number(g.guardado) || 0); if (!g.capa) g.capa = "reserva"; });
+  S.cofrinho.forEach(function(g){ if (!g.id) g.id = "cf" + Date.now() + Math.floor(Math.random()*1000); g.nome = String(g.nome || "Minha meta"); g.meta = Math.max(0, Number(g.meta) || 0); g.guardado = Math.max(0, Number(g.guardado) || 0); if (!g.capa) g.capa = "reserva"; g.prazo = /^\d{4}-\d{2}-\d{2}$/.test(String(g.prazo || "")) ? String(g.prazo) : ""; });
   // Idempotência: se uma referência de origem já existe, não cria outra cópia.
   if (ref && S.movimentos.some(function(m){ return m && m.ref === ref; })) return false;
   var id = Date.now() + Math.floor(Math.random()*1000);
@@ -3855,19 +3934,21 @@ document.addEventListener("click", async function(e){
       uiAlert("Este navegador não suporta notificações.", { title: "Avisos" });
     }
   }
-  else if (a == "cfnova") { CF_FORM = true; CF_TMP = { nome: "", meta: "", capa: "viagem" }; draw(); return; }
-  else if (a == "cfcancelar") { CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem" }; draw(); return; }
+  else if (a == "cfnova") { CF_FORM = true; CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" }; draw(); return; }
+  else if (a == "cfcancelar") { CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" }; draw(); return; }
   else if (a == "cfcapa") {
     var nEl = document.getElementById("cf-nome"), mEl = document.getElementById("cf-meta");
-    if (nEl) CF_TMP.nome = nEl.value; if (mEl) CF_TMP.meta = mEl.value; CF_TMP.capa = t.dataset.v || "viagem";
+    if (nEl) CF_TMP.nome = nEl.value; if (mEl) CF_TMP.meta = mEl.value; var pEl = document.getElementById("cf-prazo"); if (pEl) CF_TMP.prazo = pEl.value; CF_TMP.capa = t.dataset.v || "viagem";
   }
   else if (a == "cfcriar") {
     var nEl2 = document.getElementById("cf-nome"), mEl2 = document.getElementById("cf-meta"),
         nome = nEl2 ? nEl2.value.trim() : "", metaV = mEl2 ? parseMoney(mEl2.value) : NaN;
     if (!nome) { await uiAlert("Dê um nome pra meta, ex.: Viagem pra praia."); return; }
     if (!isFinite(metaV) || metaV <= 0) { await uiAlert("Informe quanto quer juntar, maior que zero."); return; }
-    S.cofrinho = cfLista(); S.cofrinho.push({ id: "cf" + Date.now(), nome: nome, meta: metaV, guardado: 0, capa: CF_TMP.capa || "viagem" });
-    CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem" };
+    var pEl2 = document.getElementById("cf-prazo"), prazoV = pEl2 ? pEl2.value : "";
+    if (prazoV && !/^\d{4}-\d{2}-\d{2}$/.test(prazoV)) { await uiAlert("O prazo precisa ser uma data válida."); return; }
+    S.cofrinho = cfLista(); S.cofrinho.push({ id: "cf" + Date.now(), nome: nome, meta: metaV, guardado: 0, capa: CF_TMP.capa || "viagem", prazo: prazoV || "" });
+    CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" };
   }
   else if (a == "cfdep" || a == "cfresg") {
     var g = cfLista().filter(function(z){ return z.id == i; })[0];
@@ -3888,6 +3969,8 @@ document.addEventListener("click", async function(e){
     if (!nNome) { await uiAlert("A meta precisa de um nome."); return; }
     if (!isFinite(nMeta) || nMeta <= 0) { await uiAlert("Informe uma meta maior que zero."); return; }
     g2.nome = nNome; g2.meta = nMeta;
+    var prazoNovo = await uiPrompt("Prazo pra bater a meta (deixe em branco pra tirar o prazo):", g2.prazo || "", { title: "Prazo da meta", input: "date" });
+    if (prazoNovo !== null) g2.prazo = /^\d{4}-\d{2}-\d{2}$/.test(String(prazoNovo || "")) ? String(prazoNovo) : "";
   }
   else if (a == "cfdel") {
     var g3 = cfLista().filter(function(z){ return z.id == i; })[0];
