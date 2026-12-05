@@ -176,57 +176,7 @@ label{font-size:12px;color:var(--mut);font-weight:600}
 .chart-title{display:flex;align-items:center;gap:8px}
 .chart-title::before{content:"";width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--c),var(--v),var(--blue),var(--c));box-shadow:0 0 10px var(--c)}
 
-/* ===== login animado ===== */
-
-#auth-screen[style*="block"],#auth-screen[style*="flex"]{position:fixed!important;inset:0;z-index:60;overflow:auto}
-.au-bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.au-bg .blob{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.5}
-.blob.b1{background:radial-gradient(circle,var(--c),transparent 65%);left:-22vmax;top:-20vmax;animation:drift1 16s ease-in-out infinite alternate}
-.blob.b2{background:radial-gradient(circle,var(--v),transparent 65%);right:-26vmax;top:8vmax;opacity:.32;animation:drift2 19s ease-in-out infinite alternate}
-.blob.b3{background:radial-gradient(circle,#34a8f0,transparent 65%);left:-10vmax;bottom:-30vmax;opacity:.38;animation:drift3 22s ease-in-out infinite alternate}
-.blob.b4{background:radial-gradient(circle,#8b5cf6,transparent 65%);right:-20vmax;bottom:-28vmax;opacity:.3;animation:drift1 25s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-16vmax,12vmax) scale(.85)}}
-@keyframes drift3{to{transform:translate(12vmax,-12vmax) scale(1.2)}}
-.au-grid{position:absolute;inset:-50% -20% 0;transform:perspective(700px) rotateX(62deg);transform-origin:50% 100%;background:linear-gradient(color-mix(in srgb,var(--c) 28%,transparent) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent) 1px,transparent 1px) 0 0/54px 54px;-webkit-mask:linear-gradient(transparent 20%,#000 90%);mask:linear-gradient(transparent 20%,#000 90%);animation:gridMove 3.2s linear infinite;opacity:.55}
-@keyframes gridMove{from{transform:perspective(700px) rotateX(62deg) translateY(0)}to{transform:perspective(700px) rotateX(62deg) translateY(54px)}}
-.au-chart{position:absolute;left:0;right:0;bottom:6vh;width:100%;height:46vh;opacity:.9}
-.au-chart path{fill:none;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.au-chart .line{stroke:url(#agL);stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 9s ease-in-out infinite}
-.au-chart .fill{stroke:none;fill:url(#agF);opacity:0;animation:fillIn 9s ease-in-out infinite}
-@keyframes drawLine{0%{stroke-dashoffset:1;opacity:1}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes fillIn{0%,20%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
-.au-bars{position:absolute;left:0;right:0;bottom:0;height:22vh;display:flex;align-items:flex-end;justify-content:space-around;padding:0 3vw;gap:1.2vw}
-.au-bars i{flex:1;max-width:46px;height:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 55%,transparent),transparent);transform-origin:bottom;transform:scaleY(.2);animation:bar 4.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.55s)}
-.au-bars i:nth-child(3n+2){background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 50%,transparent),transparent)}
-.au-bars i:nth-child(3n){background:linear-gradient(180deg,color-mix(in srgb,#f2b84b 50%,transparent),transparent)}
-@keyframes bar{0%{transform:scaleY(.18)}100%{transform:scaleY(calc(.45 + var(--h)*.5))}}
-.coin{position:absolute;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#1b1300;background:radial-gradient(circle at 30% 28%,#fff3b8,#f2b84b 55%,#b9790f);box-shadow:0 10px 30px -6px rgba(242,184,75,.6),inset 0 -4px 8px rgba(0,0,0,.25);animation:coin 7s ease-in-out infinite}
-.coin.c2{width:38px;height:38px;font-size:11px;left:12%;top:62%;background:radial-gradient(circle at 30% 28%,#d8ffec,var(--c) 55%,#12744c);color:#04170e;box-shadow:0 10px 26px -6px var(--c),inset 0 -3px 6px rgba(0,0,0,.25);animation-duration:9s;animation-delay:-3s}
-.coin.c1{left:8%;top:14%}
-.coin.c3{right:9%;top:20%;width:44px;height:44px;background:radial-gradient(circle at 30% 28%,#d7efff,var(--blue) 55%,#0d5c92);color:#041626;box-shadow:0 10px 28px -6px var(--blue),inset 0 -3px 6px rgba(0,0,0,.25);animation-duration:8s;animation-delay:-5s}
-.coin.c4{right:14%;top:68%;width:32px;height:32px;font-size:10px;background:radial-gradient(circle at 30% 28%,#ffe0f0,#ff7ab6 55%,#a3225f);color:#2a0716;box-shadow:0 10px 24px -6px #ff7ab6;animation-duration:10s;animation-delay:-2s}
-@keyframes coin{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-30px) rotate(8deg)}}
-.au-card{position:relative;z-index:2;margin:auto;animation:cardIn 1s cubic-bezier(.2,.9,.2,1) both;box-shadow:0 30px 70px -40px var(--c)}
 #auth-screen{display:none}
-.au-card::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:300%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0 55%,var(--c),var(--v),var(--blue),#ff7ab6,transparent 100%);animation:spinr 6s linear infinite;pointer-events:none}
-.au-card::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:28px;background:var(--card)}
-@keyframes spinr{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
-.au-card>*{animation:rise .7s cubic-bezier(.2,.9,.2,1) both}
-.au-card>*:nth-child(2){animation-delay:.15s}.au-card>*:nth-child(3){animation-delay:.22s}.au-card>*:nth-child(4){animation-delay:.28s}.au-card>*:nth-child(5){animation-delay:.34s}.au-card>*:nth-child(6){animation-delay:.4s}.au-card>*:nth-child(7){animation-delay:.46s}.au-card>*:nth-child(8){animation-delay:.52s}.au-card>*:nth-child(n+9){animation-delay:.6s}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.au-logo{padding:8px;border-radius:20px;background:radial-gradient(circle,#e9fff6,#bff0dd);animation:rise .7s .05s both,logo 4s ease-in-out .8s infinite}
-@keyframes logo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(4deg)}}
-.au-field{transition:border-color .25s,box-shadow .25s,transform .25s}
-.au-field:focus-within{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);transform:translateY(-1px)}
-.au-field:focus-within .ic{color:var(--c)}
-.au-main{position:relative;overflow:hidden;background-size:200% 100%;background-image:linear-gradient(110deg,var(--v),var(--c),var(--blue),var(--c),var(--v));animation:rise .7s .46s both,flow 6s linear infinite;box-shadow:0 14px 30px -14px var(--c)}
-.au-main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out 1.4s infinite}
-@keyframes flow{to{background-position:-200% 0}}
-@keyframes shine{0%{transform:skewX(-20deg) translateX(0)}55%,100%{transform:skewX(-20deg) translateX(450%)}}
-.au-main:active{transform:scale(.98)}
-@media(prefers-reduced-motion:reduce){.au-bg *,.au-card,.au-card>*,.au-card::before,.au-logo,.au-main,.au-main::after{animation:none!important}.au-bars i{transform:scaleY(.5)}.au-chart .line{stroke-dashoffset:0}.au-chart .fill{opacity:1}}
 .sec{margin:0 0 10px}
 .sec-btn{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px;border-radius:20px;border:1px solid var(--line);text-align:left;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 8%,var(--card2)),var(--card2));transition:border-color .25s,box-shadow .25s,transform .12s}
 .sec-btn:active{transform:scale(.985)}
@@ -311,7 +261,7 @@ html[data-palette=light] .ui-input,html[data-palette=sage] .ui-input{color-schem
 .bk-btns{display:flex;gap:6px}.bk-btns button{flex:1;padding:9px 0;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:12px}
 .bk-btns button[data-bk=rest]{background:linear-gradient(135deg,var(--v),var(--c));color:var(--onc);border-color:transparent}
 html.lite .guia-ic{animation:none}
-html.lite .blob,html.lite .au-grid,html.lite .coin,html.lite .au-card::before,html.lite .au-main,html.lite .au-main::after,html.lite .au-logo{animation:none!important}
+html.lite .lg-main::after,html.lite .nx-btn::after{animation:none!important}
 html.lite .au-bars i{animation-duration:9s}
 /* ===== ESTILOS: Noite, Claro e Blocos (só aparência; nenhuma lógica muda) ===== */
 html[data-palette=noite]{--bg:#0b0d0c;--card:#141716;--card2:#1a1e1c;--ink:#eef2f0;--mut:#9aa5a0;--line:#232927;--c:#4ade80;--v:#4ade80;--ok:#4ade80;--bad:#fca5a5;--warn:#fbbf24;--blue:#38bdf8;--onc:#06130b;color-scheme:dark}
@@ -616,6 +566,74 @@ html[data-palette=blocos] .lg-main{border-radius:18px}
 @keyframes lgCintila{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 @keyframes lgBalao{0%,12%{transform:scale(0);opacity:0}24%{transform:scale(1.08);opacity:1}30%,82%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lg-moca,.lg-olhos,.lg-moeda,.lg-brilho,.lg-check,.lg-balao{animation:none}}
+
+/* ===== ANIMAÇÕES V2 — mesma cara, só movimento =====
+   Regra de ouro aqui: só transform + opacity (GPU, 60fps).
+   Nada de animar background-position, width/height, box-shadow
+   ou gradiente girando — era isso que engasgava no celular.
+   Cores, tamanhos, fontes e layout não mudam. */
+:root{--mf-ease:cubic-bezier(.22,.9,.28,1);--mf-spring:cubic-bezier(.34,1.45,.64,1)}
+@keyframes mfRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mfPop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes mfShine{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(480%) skewX(-20deg)}}
+@keyframes mfBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes mfFloatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* --- Login (.lg): entrada em cascata + brilho no botão --- */
+.lg-marca,.lg-svg,.lg-tit,.lg-sub{animation:mfRise .6s var(--mf-ease) backwards}
+.lg-svg{animation-delay:.07s}
+.lg-tit{animation-delay:.13s}
+.lg-sub{animation-delay:.19s}
+.lg-card{animation:mfRise .6s var(--mf-ease) .22s backwards}
+.lg-card>*{animation:mfRise .5s var(--mf-ease) backwards}
+.lg-card>*:nth-child(2){animation-delay:.28s}.lg-card>*:nth-child(3){animation-delay:.33s}
+.lg-card>*:nth-child(4){animation-delay:.38s}.lg-card>*:nth-child(5){animation-delay:.43s}
+.lg-card>*:nth-child(6){animation-delay:.48s}.lg-card>*:nth-child(7){animation-delay:.53s}
+.lg-card>*:nth-child(8){animation-delay:.58s}.lg-card>*:nth-child(n+9){animation-delay:.63s}
+.lg-fundo{transform-box:fill-box;transform-origin:center;animation:mfBreathe 7s ease-in-out infinite}
+.lg-logo{animation:mfFloatSoft 5s ease-in-out infinite}
+.lg-moca,.lg-moeda,.lg-brilho,.lg-check,.lg-balao{will-change:transform,opacity}
+.lg-main,.nx-btn{position:relative;overflow:hidden;isolation:isolate}
+.lg-main::after,.nx-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);animation:mfShine 4.6s ease-in-out 1.2s infinite;pointer-events:none}
+.nx-btn::after{animation-delay:2s}
+.lg-main,.lg-google,.nx-btn,.nx-btn2,.nx-btn3,.add,.del{transition:transform .16s var(--mf-ease),opacity .16s ease}
+.lg-main:active,.lg-google:active,.nx-btn:active,.nx-btn2:active,.nx-btn3:active,.add:active,.del:active{transform:scale(.97)}
+
+/* --- App: entrada suave a cada troca de aba --- */
+#view{animation:mfRise .35s var(--mf-ease) backwards}
+#view>*{animation:mfRise .45s var(--mf-ease) backwards}
+#view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}
+#view>*:nth-child(4){animation-delay:.12s}#view>*:nth-child(n+5){animation-delay:.15s}
+
+/* --- Abas inferiores: toque com resposta --- */
+.tabs button{transition:transform .18s var(--mf-ease),color .18s ease,background-color .18s ease}
+.tabs button:active{transform:scale(.9)}
+.tabs button.on .tab-icon{animation:mfPop .35s var(--mf-spring) backwards}
+.tab-icon svg{transition:transform .2s var(--mf-ease)}
+.tabs button.on .tab-icon svg{transform:translateY(-1px)}
+
+/* --- Cards, listas e calendário: dá vontade de tocar --- */
+.card,.nx-card,.chart-panel,.nx-item,.row,.sec-btn{transition:transform .22s var(--mf-ease)}
+@media (hover:hover){
+  .card:hover,.nx-card:hover,.chart-panel:hover{transform:translateY(-2px)}
+  .nx-item:hover,.row:hover{transform:translateY(-1px)}
+}
+.sec-btn:active,.nx-item:active,.row:active{transform:scale(.985)}
+.cal-day,.nx-cday,.nx-day,.wds button,.mini button,.mk button,.nx-chips button,.nx-seg button,.pb button{transition:transform .15s var(--mf-ease),background-color .15s ease}
+.cal-day:active,.nx-cday:active,.nx-day:active,.wds button:active,.mini button:active,.mk button:active{transform:scale(.93)}
+.cal-day.sel,.nx-cday.sel,.nx-day.hj{animation:mfPop .3s var(--mf-spring) backwards}
+.chk,.nx-chk{transition:transform .2s var(--mf-spring)}
+.row.done .chk,.nx-row.done .nx-chk{animation:mfPop .35s var(--mf-spring) backwards}
+.bar i{transition:width .6s var(--mf-ease)}
+
+/* --- Modais, guia e toast com mola, não seco --- */
+.ui-box,.guia-box{animation-timing-function:var(--mf-spring)}
+.settings-dialog{animation:mfRise .35s var(--mf-ease) backwards}
+
+/* --- Modo leve / economia: mantém a entrada, tira o ambiente --- */
+html.lite .lg-main::after,html.lite .nx-btn::after,html.lite .lg-fundo,html.lite .lg-logo{animation:none!important}
+html.lite #view>*,html.lite .lg-card>*{animation-duration:.2s}
+
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
