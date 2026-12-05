@@ -613,10 +613,12 @@ html[data-palette=blocos] .lg-main{border-radius:18px}
 .tabs button.on .tab-icon svg{transform:translateY(-1px)}
 
 /* --- Cards, listas e calendário: dá vontade de tocar --- */
-.card,.nx-card,.chart-panel,.nx-item,.row,.sec-btn{transition:transform .22s var(--mf-ease)}
+.card,.nx-card,.chart-panel,.nx-item,.row,.sec-btn,.cards .cd,.hoje,.nx-stat,.big{transition:transform .22s var(--mf-ease),border-color .22s ease}
 @media (hover:hover){
-  .card:hover,.nx-card:hover,.chart-panel:hover{transform:translateY(-2px)}
-  .nx-item:hover,.row:hover{transform:translateY(-1px)}
+  .card:hover,.nx-card:hover,.chart-panel:hover,.hoje:hover{transform:translateY(-3px)}
+  .cards .cd:hover,.nx-stat:hover{transform:translateY(-3px) scale(1.02)}
+  .nx-item:hover,.row:hover,.nx-mov:hover{transform:translateY(-1px)}
+  .card:hover,.nx-card:hover,.chart-panel:hover,.cards .cd:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 }
 .sec-btn:active,.nx-item:active,.row:active{transform:scale(.985)}
 .cal-day,.nx-cday,.nx-day,.wds button,.mini button,.mk button,.nx-chips button,.nx-seg button,.pb button{transition:transform .15s var(--mf-ease),background-color .15s ease}
