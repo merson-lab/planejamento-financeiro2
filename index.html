@@ -636,6 +636,34 @@ html[data-palette=blocos] .lg-main{border-radius:18px}
 html.lite .lg-main::after,html.lite .nx-btn::after,html.lite .lg-fundo,html.lite .lg-logo{animation:none!important}
 html.lite #view>*,html.lite .lg-card>*{animation-duration:.2s}
 
+
+/* ===== COFRINHO — metas com foto de capa ===== */
+.cf-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.cf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cf-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-width:0;transition:transform .22s var(--mf-ease, cubic-bezier(.22,.9,.28,1)),border-color .22s ease}
+@media (hover:hover){.cf-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}}
+.cf-cover{height:132px;background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px 14px;background-color:color-mix(in srgb,var(--c) 35%,var(--card2))}
+.cf-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.62));pointer-events:none}
+.cf-cover>*{position:relative;z-index:1}
+.cf-cat{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:999px}
+.cf-cover b{color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.cf-pct{position:absolute;top:12px;right:12px;z-index:1;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:999px}
+.cf-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cf-vals{display:flex;justify-content:space-between;gap:10px}
+.cf-vals span{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--mut)}
+.cf-vals b{font-size:16px;color:var(--ink)}
+.cf-vals b.ok{color:var(--c)}
+.cf-falta{font-size:12px;color:var(--mut);line-height:1.5}
+.cf-falta b{color:var(--ink)}
+.cf-done{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);font-size:13px;font-weight:700}
+.cf-mini{padding:8px 0;border:0;background:none;color:var(--mut);font-size:13px;font-weight:600;text-align:left}
+.cf-capas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cf-capa{height:58px;border-radius:14px;border:2px solid transparent;background-size:cover;background-position:center;padding:0;position:relative;overflow:hidden}
+.cf-capa span{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;font-size:10px;font-weight:700;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65));text-align:center}
+.cf-capa.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.cf-coverprev{height:110px;border-radius:16px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html[data-palette=blocos] .cf-card{border-radius:24px}
+
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
@@ -860,7 +888,7 @@ function createEmptyState() {
     ym: currentYM, tipoRenda: "diaria", dia: 0, dias: [1,2,3,4,5],
     valQuinzena: 0, diaQ1: 5, diaQ2: 20, valMes: 0, diaMes: 5,
     ini: {}, paid: {}, gp: {}, rp: {}, carry: false, ex: [], bills: [],
-    start: currentYM, paidAt: {}, separado: {}, movimentos: [], ts: Date.now()
+    start: currentYM, paidAt: {}, separado: {}, movimentos: [], cofrinho: [], ts: Date.now()
   };
 }
 
@@ -897,7 +925,7 @@ function getLastSync() { try { return +localStorage.getItem(lsKey()) || 0; } cat
 function setLastSync(t) { try { localStorage.setItem(lsKey(), String(t)); } catch(e) {} }
 function mergeStates(base, other) {
   var r = JSON.parse(JSON.stringify(base));
-  ["bills", "ex", "movimentos"].forEach(function(k){
+  ["bills", "ex", "movimentos", "cofrinho"].forEach(function(k){
     var ids = {}; r[k] = Array.isArray(r[k]) ? r[k] : [];
     r[k].forEach(function(x){ if (x && x.id !== undefined) ids[x.id] = true; });
     (Array.isArray(other[k]) ? other[k] : []).forEach(function(x){ if (x && x.id !== undefined && !ids[x.id]) r[k].push(JSON.parse(JSON.stringify(x))); });
@@ -1403,8 +1431,8 @@ function abrirGuia(revendo) {
   pinta();
 }
 
-var UNDO_KEYS = ["paid","paidAt","dw","movimentos","separado","au","bills","ex","rp","bdw"];
-var UNDO_ACOES = ["tog","separar","movin","movset","wkd","wkall","au","auall","delb","delx"];
+var UNDO_KEYS = ["paid","paidAt","dw","movimentos","separado","au","bills","ex","rp","bdw","cofrinho"];
+var UNDO_ACOES = ["tog","separar","movin","movset","wkd","wkall","au","auall","delb","delx","cfdep","cfresg","cfdel","cfcriar"];
 function snapUndo() {
   var o = {};
   UNDO_KEYS.forEach(function(k){ o[k] = S[k] === undefined ? undefined : JSON.parse(JSON.stringify(S[k])); });
@@ -2675,6 +2703,78 @@ function vCalendarioN() {
   return '<div class="nx">' + h + '</div>';
 }
 
+
+// ==========================================
+// COFRINHO — metas com foto de capa
+// Cada meta é um objeto em S.cofrinho e viaja junto com o resto
+// dos dados (localStorage + Firestore), sem mexer no saldo do pote:
+// guardar aqui é só o controle da meta, não um lançamento no extrato.
+// ==========================================
+var CF_FORM = false, CF_TMP = { nome: "", meta: "", capa: "viagem" };
+var CF_CAPAS = [
+  { id: "viagem", nome: "Viagem", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" },
+  { id: "carro", nome: "Carro", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=60" },
+  { id: "casa", nome: "Casa", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60" },
+  { id: "celular", nome: "Celular", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=60" },
+  { id: "reserva", nome: "Reserva", img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=60" },
+  { id: "estudo", nome: "Estudos", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60" },
+  { id: "festa", nome: "Festa", img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=60" },
+  { id: "moto", nome: "Moto", img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=60" },
+  { id: "game", nome: "Games", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=60" },
+  { id: "tenis", nome: "Tênis", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=60" },
+  { id: "casamento", nome: "Casamento", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=60" },
+  { id: "notebook", nome: "Notebook", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=60" }
+];
+function cfCapa(id) { var c = CF_CAPAS.filter(function(x){ return x.id === id; })[0]; return c || CF_CAPAS[4]; }
+function cfLista() { return Array.isArray(S.cofrinho) ? S.cofrinho : []; }
+function cfTotalGuardado() { return cfLista().reduce(function(t, g){ return t + (Number(g.guardado) || 0); }, 0); }
+function cofrinhoHTML(novo) {
+  var fmt = novo ? RM : R, lista = cfLista(),
+      total = cfTotalGuardado(), batidas = lista.filter(function(g){ return (Number(g.meta) || 0) > 0 && (Number(g.guardado) || 0) >= (Number(g.meta) || 0); }).length,
+      h = "";
+  if (novo) {
+    h += '<div class="nx-card">' + nxH2("Cofrinho", lista.length ? lista.length + (lista.length === 1 ? " meta" : " metas") + (batidas ? " · " + batidas + (batidas === 1 ? " batida" : " batidas") : "") : "") +
+      '<div class="nx-big"><span>R$</span><b>' + fmt(total).replace("R$ ", "").replace("−R$ ", "") + '</b></div>' +
+      '<small class="nx-mut">Total guardado nas suas metas. Guardar aqui não mexe no saldo do pote, é só o controle da meta.</small>';
+  } else {
+    h += '<div class="card"><b>🐷 Cofrinho</b><div style="font-size:27px;font-weight:800;color:var(--c);margin:6px 0">' + fmt(total) + '</div>' +
+      '<div class="note">Total guardado nas suas metas' + (lista.length ? " · " + lista.length + (lista.length === 1 ? " meta" : " metas") + (batidas ? " · " + batidas + (batidas === 1 ? " batida" : " batidas") : "") : "") + '. Guardar aqui não mexe no saldo do pote, é só o controle da meta.</div>';
+  }
+  if (CF_FORM) {
+    var capaSel = cfCapa(CF_TMP.capa);
+    h += '<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">' +
+      '<div class="cf-coverprev" style="background-image:url(\'' + capaSel.img + '\')">' + escHTML(CF_TMP.nome || "Sua meta") + '</div>' +
+      '<label class="nx-field">Nome da meta<input id="cf-nome" type="text" placeholder="Ex.: Viagem pra praia" value="' + escHTML(CF_TMP.nome) + '"></label>' +
+      '<label class="nx-field">Quanto quer juntar (R$)<input id="cf-meta" type="number" inputmode="decimal" min="0" placeholder="Ex.: 1500" value="' + escHTML(CF_TMP.meta) + '"></label>' +
+      '<span class="nx-rot">Foto de capa — toque pra escolher</span><div class="cf-capas">' +
+      CF_CAPAS.map(function(c){ return '<button type="button" class="cf-capa' + (c.id === CF_TMP.capa ? " on" : "") + '" data-a="cfcapa" data-v="' + c.id + '" style="background-image:url(\'' + c.img + '\')" aria-label="Capa ' + c.nome + '"' + (novo ? "" : "") + '><span>' + c.nome + '</span></button>'; }).join("") + '</div>' +
+      '<div class="nx-g2"><button class="nx-btn" data-a="cfcriar">Criar meta</button><button class="nx-btn2" data-a="cfcancelar">Cancelar</button></div></div>';
+  } else {
+    h += '<button class="' + (novo ? "nx-btn" : "add") + '" data-a="cfnova" style="margin-top:12px">+ Nova meta</button>';
+  }
+  h += '</div>';
+  if (lista.length) {
+    var cards = "";
+    lista.forEach(function(g){
+      var capa = cfCapa(g.capa), meta = Number(g.meta) || 0, guardado = Number(g.guardado) || 0,
+          pct = meta > 0 ? Math.min(100, Math.round(guardado / meta * 100)) : 0,
+          falta = Math.max(0, meta - guardado), batida = meta > 0 && guardado >= meta;
+      cards += '<div class="cf-card"><div class="cf-cover" style="background-image:url(\'' + capa.img + '\')">' +
+        '<span class="cf-pct">' + pct + '%</span><span class="cf-cat">' + capa.nome + '</span><b>' + escHTML(g.nome) + '</b></div>' +
+        '<div class="cf-body"><div class="cf-vals"><span>Guardado<b class="ok">' + fmt(guardado) + '</b></span><span>Meta<b>' + fmt(meta) + '</b></span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        (batida ? '<div class="cf-done">✓ Meta batida! Você juntou tudo.</div>' : '<small class="cf-falta">Faltam <b>' + fmt(falta) + '</b> pra bater a meta.</small>') +
+        '<div class="nx-g2"><button class="nx-btn" data-a="cfdep" data-i="' + g.id + '">+ Guardar</button><button class="nx-btn2" data-a="cfresg" data-i="' + g.id + '">Resgatar</button></div>' +
+        '<div style="display:flex;gap:14px"><button class="cf-mini" data-a="cfedit" data-i="' + g.id + '">Editar</button><button class="cf-mini" data-a="cfdel" data-i="' + g.id + '" style="color:var(--bad)">Excluir meta</button></div>' +
+        '</div></div>';
+    });
+    h += '<div class="cf-grid">' + cards + '</div>';
+  } else if (!CF_FORM) {
+    h += '<div class="' + (novo ? "nx-card nx-vazio" : "card") + '" style="text-align:center;color:var(--mut)">Nenhuma meta ainda. Crie a primeira e veja a barrinha encher.</div>';
+  }
+  return h;
+}
+
 // ---------- SALDO ----------
 function vSaldoN() {
   var c = calc(), s = c.days, vs = [0], W = 310, H = 140, h = nxCab();
@@ -2706,6 +2806,7 @@ function vSaldoN() {
     var pos = (Number(m.valor) || 0) >= 0, dt = m.data ? new Date(m.data + "T12:00:00").toLocaleDateString("pt-BR") : "Data não informada";
     hist += '<div class="nx-mov' + (pos ? "" : " neg") + '"><i>' + (pos ? "+" : "−") + '</i><span><b>' + escHTML(m.descricao || "Movimentação") + '</b><small>' + dt + (m.tipo === "ajuste" ? " · ajuste" : "") + ' · saldo após ' + RM(saldos[m.id] || 0) + '</small></span><strong>' + (pos ? "+" : "−") + RM(Math.abs(Number(m.valor) || 0)) + '</strong></div>';
   });
+  h += cofrinhoHTML(true);
   h += '<div class="nx-card" style="gap:4px">' + nxH2("Histórico", lista.length ? lista.length + (lista.length === 1 ? " lançamento" : " lançamentos") : "") +
     (hist ? '<div>' + hist + '</div>' : '<small class="nx-mut" style="padding-top:6px">Ainda não há movimentações neste mês. Quando você marca diárias e contas, elas aparecem aqui.</small>') + '</div>';
   var dias = "";
@@ -2762,7 +2863,7 @@ function vAjudaN() {
     '<div><b>Renda:</b> como você recebe (diária, quinzena ou salário), os dias de trabalho, faltas, diárias extras e outras rendas.</div>' +
     '<div><b>Mês:</b> quanto você pode gastar hoje, o pote, o que é pra você e as próximas contas. Em “Mais detalhes” ficam o gasto de hoje, o “Acertar com a realidade”, os vencimentos e os gráficos.</div>' +
     '<div><b>Calendário:</b> toque num dia para ver e marcar o que aconteceu. Ao marcar uma conta, o app pergunta o dia em que você pagou.</div>' +
-    '<div><b>Saldo:</b> a previsão do mês e o saldo real do pote, com o histórico do que você registrou.</div>' +
+    '<div><b>Saldo:</b> a previsão do mês, o saldo real do pote, o Cofrinho com suas metas e o histórico do que você registrou.</div>' +
     '<div><b>Contas:</b> cada despesa com valor e vencimento. Toque numa conta pra editar.</div></div>';
   var h = nxCab("Ajuda") +
     '<div class="nx-hero-t"><h2>Como funciona</h2><p>O app é um caderno que faz as contas por você. Ele usa o que você cadastra e marca: os números são uma <b>previsão</b> até você confirmar o que aconteceu.</p></div>' +
@@ -3286,6 +3387,7 @@ function vSaldo() {
   h += '<div class="card"><b>💰 Saldo real do Pote</b><div style="font-size:27px;font-weight:800;color:var(--c);margin:6px 0">' + R(saldoReal) + '</div><div class="note">Este valor considera o saldo inicial/correções e as movimentações lançadas no extrato. Não mistura previsões com dinheiro confirmado.</div>';
   h += '<div class="g2" style="margin-top:10px"><button class="add" data-a="movin" style="margin:0">＋ Registrar entrada</button><button class="add" data-a="movout" style="margin:0">− Registrar saída</button></div><button class="add" data-a="movset" style="margin-top:8px">Ajustar saldo real do Pote</button></div>';
   var mesKey = S.ym || currentYM, lista = movs.filter(function(m){ return (m.data||"").slice(0,7) === mesKey; }).reverse();
+  h += cofrinhoHTML(false);
   h += '<div class="card"><b>📒 Histórico de movimentações</b>';
   if (!lista.length) h += '<p class="note">Ainda não há movimentações reais registradas neste mês. Use os botões acima para lançar entradas e saídas.</p>';
   else {
@@ -3316,6 +3418,8 @@ function parseMoney(v) {
 function escHTML(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function registrarMovimento(tipo, descricao, valor, data, ref) {
   S.movimentos = Array.isArray(S.movimentos) ? S.movimentos : [];
+  S.cofrinho = Array.isArray(S.cofrinho) ? S.cofrinho : [];
+  S.cofrinho.forEach(function(g){ if (!g.id) g.id = "cf" + Date.now() + Math.floor(Math.random()*1000); g.nome = String(g.nome || "Minha meta"); g.meta = Math.max(0, Number(g.meta) || 0); g.guardado = Math.max(0, Number(g.guardado) || 0); if (!g.capa) g.capa = "reserva"; });
   // Idempotência: se uma referência de origem já existe, não cria outra cópia.
   if (ref && S.movimentos.some(function(m){ return m && m.ref === ref; })) return false;
   var id = Date.now() + Math.floor(Math.random()*1000);
@@ -3750,6 +3854,46 @@ document.addEventListener("click", async function(e){
     } else {
       uiAlert("Este navegador não suporta notificações.", { title: "Avisos" });
     }
+  }
+  else if (a == "cfnova") { CF_FORM = true; CF_TMP = { nome: "", meta: "", capa: "viagem" }; draw(); return; }
+  else if (a == "cfcancelar") { CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem" }; draw(); return; }
+  else if (a == "cfcapa") {
+    var nEl = document.getElementById("cf-nome"), mEl = document.getElementById("cf-meta");
+    if (nEl) CF_TMP.nome = nEl.value; if (mEl) CF_TMP.meta = mEl.value; CF_TMP.capa = t.dataset.v || "viagem";
+  }
+  else if (a == "cfcriar") {
+    var nEl2 = document.getElementById("cf-nome"), mEl2 = document.getElementById("cf-meta"),
+        nome = nEl2 ? nEl2.value.trim() : "", metaV = mEl2 ? parseMoney(mEl2.value) : NaN;
+    if (!nome) { await uiAlert("Dê um nome pra meta, ex.: Viagem pra praia."); return; }
+    if (!isFinite(metaV) || metaV <= 0) { await uiAlert("Informe quanto quer juntar, maior que zero."); return; }
+    S.cofrinho = cfLista(); S.cofrinho.push({ id: "cf" + Date.now(), nome: nome, meta: metaV, guardado: 0, capa: CF_TMP.capa || "viagem" });
+    CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem" };
+  }
+  else if (a == "cfdep" || a == "cfresg") {
+    var g = cfLista().filter(function(z){ return z.id == i; })[0];
+    if (!g) return;
+    var rawCf = await uiPrompt(a === "cfdep" ? "Quanto você guardou nessa meta?" : "Quanto você vai resgatar dessa meta?", "", { title: a === "cfdep" ? "Guardar no cofrinho" : "Resgatar do cofrinho", input: "decimal", placeholder: "ex.: 50,00" });
+    if (rawCf === null) return;
+    var valCf = parseMoney(rawCf);
+    if (!isFinite(valCf) || valCf <= 0) { await uiAlert("Informe um valor maior que zero."); return; }
+    if (a === "cfresg" && valCf > (Number(g.guardado) || 0)) { await uiAlert("Você só tem " + R(Number(g.guardado) || 0) + " guardado nessa meta."); return; }
+    g.guardado = Math.max(0, (Number(g.guardado) || 0) + (a === "cfdep" ? valCf : -valCf));
+  }
+  else if (a == "cfedit") {
+    var g2 = cfLista().filter(function(z){ return z.id == i; })[0];
+    if (!g2) return;
+    var vals = await uiDialog({ title: "Editar meta", msg: "Mude o nome ou o valor da meta. O que já foi guardado continua.", campos: [{ rot: "Nome", valor: g2.nome }, { rot: "Meta (R$)", valor: String(Number(g2.meta) || 0).replace(".", ",") }], ok: "Salvar" });
+    if (!vals) return;
+    var nNome = String(vals[0] || "").trim(), nMeta = parseMoney(vals[1]);
+    if (!nNome) { await uiAlert("A meta precisa de um nome."); return; }
+    if (!isFinite(nMeta) || nMeta <= 0) { await uiAlert("Informe uma meta maior que zero."); return; }
+    g2.nome = nNome; g2.meta = nMeta;
+  }
+  else if (a == "cfdel") {
+    var g3 = cfLista().filter(function(z){ return z.id == i; })[0];
+    if (!g3) return;
+    if (!(await uiConfirm("Excluir a meta \"" + (g3.nome || "meta") + "\" com " + R(Number(g3.guardado) || 0) + " guardado?", { title: "Excluir meta", ok: "Excluir", danger: true }))) return;
+    S.cofrinho = cfLista().filter(function(z){ return z.id != i; });
   }
   else if (a == "addb") { var nid = "b" + Date.now(); S.bills.push({ id: nid, n: "Nova conta", a: 0, d: 1, t: "m", i: S.ym, f: "", v: {} }); CONTA_ABERTA = nid; }
   else if (a == "addx") S.ex.push({ id: "x" + Date.now(), n: "Nova renda", a: 0, d: 1, i: S.ym, f: "", v: {} });
