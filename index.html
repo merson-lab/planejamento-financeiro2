@@ -49,7 +49,7 @@ h2{font-size:18px;margin-bottom:8px}h3{font-size:15px}
 .settings-button,.settings-close{width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);font-size:17px}
 .help-button{height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--card2);color:var(--ink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;animation:mfBreathe 3.2s ease-in-out infinite}
 .help-button .help-q{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c);font-size:13px;font-weight:800}
-.nx-bhead-bt .help-button{width:auto;padding:0 14px;background:#1f1f1f;color:#e7e5e4}
+.nx-bhead-bt .help-button{width:auto;padding:0 14px;background:#1f1f1f;color:var(--c)}
 .logout-button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:13px}
 /* abas inferiores */
 .tabs{background:var(--bg);border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:2px}
@@ -2528,9 +2528,9 @@ function mesNovo(o) {
     var GK = "font-family:'Space Grotesk',Inter,sans-serif;",
         rb = "width:44px;height:44px;border-radius:22px;border:0;background:#1f1f1f;color:#e7e5e4;font-size:18px";
     h += '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 4px 6px">' +
         '<h1 style="margin:0;' + GK + 'font-size:28px;font-weight:700;letter-spacing:-0.02em">' + mesCap + (c.Y !== new Date().getFullYear() ? ' ' + c.Y : '') + '</h1>' +
-        '<div style="display:flex;gap:6px">' + pm(rb) + nm(rb) + '<button data-a="cfg" aria-label="Configurações" style="' + rb + ';display:grid;place-items:center">' + ICO.cfg + '</button></div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center">' + pm(rb) + nm(rb) + '<button data-a="ajuda" class="help-button" aria-label="Ajuda — entenda como funciona" style="background:#1f1f1f;color:var(--c)">' + ICO.ajuda + ' Ajuda</button><button data-a="cfg" aria-label="Configurações" style="' + rb + ';display:grid;place-items:center">' + ICO.cfg + '</button></div></div>' +
       '<div style="background:var(--c);color:#0c0a09;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
           '<span style="font-size:13px;font-weight:700;letter-spacing:0.04em">' + (hoje ? "HOJE · " + WN[o.td.getDay()].toUpperCase() + " " + hoje : mesNome.toUpperCase()) + '</span>' +
